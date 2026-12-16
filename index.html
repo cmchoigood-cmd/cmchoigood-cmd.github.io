@@ -716,6 +716,63 @@
     footer.site a:hover { text-decoration: underline; }
     .copyright { margin-top: 10px; opacity: 0.8; }
 
+    /* 실제 시공 사례 갤러리 */
+    .gallery-note {
+      margin: -4px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .gallery {
+      column-count: 2;
+      column-gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .gallery { column-count: 3; column-gap: 12px; }
+    }
+    .gallery figure {
+      margin: 0 0 10px;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 34, 56, 0.06);
+    }
+    @media (min-width: 560px) {
+      .gallery figure { margin-bottom: 12px; }
+    }
+    .gallery a { display: block; line-height: 0; }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #eef3f9;
+    }
+    .gallery figcaption {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 9px 11px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .gallery figcaption::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-deep));
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; scroll-behavior: auto !important; }
     }
@@ -816,6 +873,48 @@
           <h3>자동차키 · 열쇠 복사</h3>
           <p>차량 개문과 일반·특수 열쇠 복사를 상담해 드립니다.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <h2 class="section-title" id="gallery-title"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg> 실제 시공 사례</h2>
+      <p class="gallery-note">인천 서구 현관·상가 출입문에 직접 시공한 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      <div class="gallery">
+        <figure>
+          <a href="assets/site-photo-shop-glassdoor.jpg?v=20261216" target="_blank" rel="noopener">
+            <img src="assets/site-photo-shop-glassdoor.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="형제열쇠 시공 사례 — 상가 유리문 샤시, 사무실 현관, 빌라·오피스텔 현관, 아파트 현관 디지털 도어락 4컷" />
+          </a>
+          <figcaption>상가 유리문 · 사무실 · 빌라 · 아파트 현관</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/site-photo-home-doorlock.jpg?v=20261216" target="_blank" rel="noopener">
+            <img src="assets/site-photo-home-doorlock.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="형제열쇠 시공 사례 — 아파트 현관문 디지털 도어락과 열쇠·태그키, 작업 장갑을 낀 기사 손" />
+          </a>
+          <figcaption>아파트 현관 디지털 도어락</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/site-photo-shop-rfid.jpg?v=20261216" target="_blank" rel="noopener">
+            <img src="assets/site-photo-shop-rfid.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="형제열쇠 시공 사례 — 상가·사무실 유리문 도어락과 RFID 카드키" />
+          </a>
+          <figcaption>상가·사무실 유리문 도어락</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/site-photo-pushpull-lock.jpg?v=20261216" target="_blank" rel="noopener">
+            <img src="assets/site-photo-pushpull-lock.jpg?v=20261216" width="760" height="1643" loading="lazy" decoding="async"
+                 alt="형제열쇠 시공 사례 — 짙은 회색 현관문에 설치된 블랙·샴페인골드 푸시풀 디지털 도어락과 카드키" />
+          </a>
+          <figcaption>푸시풀 디지털 도어락 설치</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/site-photo-auxiliary-lock.jpg?v=20261216" target="_blank" rel="noopener">
+            <img src="assets/site-photo-auxiliary-lock.jpg?v=20261216" width="760" height="1643" loading="lazy" decoding="async"
+                 alt="형제열쇠 시공 사례 — 철제 현관문 보조키(데드볼트)와 안전고리 설치, 공구가방과 전동드릴" />
+          </a>
+          <figcaption>보조키 · 안전고리 시공</figcaption>
+        </figure>
       </div>
     </section>
 
