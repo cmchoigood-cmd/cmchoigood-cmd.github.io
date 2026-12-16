@@ -724,25 +724,31 @@
       line-height: 1.55;
     }
     .gallery {
-      column-count: 2;
-      column-gap: 10px;
+      display: grid;
+      gap: 10px;
+    }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      align-items: start;
     }
     @media (min-width: 560px) {
-      .gallery { column-count: 3; column-gap: 12px; }
+      .gallery { gap: 12px; }
+      .gallery-row { gap: 12px; }
+      .gallery-row--three { grid-template-columns: repeat(3, 1fr); }
     }
     .gallery figure {
-      margin: 0 0 10px;
-      break-inside: avoid;
-      -webkit-column-break-inside: avoid;
-      page-break-inside: avoid;
+      margin: 0;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 4px 12px rgba(15, 34, 56, 0.06);
     }
+    .gallery .is-wide { grid-column: 1 / -1; }
     @media (min-width: 560px) {
-      .gallery figure { margin-bottom: 12px; }
+      .gallery .is-wide { grid-column: auto; }
     }
     .gallery a { display: block; line-height: 0; }
     .gallery img {
@@ -750,6 +756,14 @@
       width: 100%;
       height: auto;
       background: #eef3f9;
+    }
+    .gallery-row--few img {
+      max-height: 460px;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+    @media (min-width: 560px) {
+      .gallery-row--few img { max-height: 520px; }
     }
     .gallery figcaption {
       display: flex;
@@ -880,41 +894,45 @@
       <h2 class="section-title" id="gallery-title"><svg class="ic" aria-hidden="true"><use href="#i-door"/></svg> 실제 시공 사례</h2>
       <p class="gallery-note">인천 서구 현관·상가 출입문에 직접 시공한 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
       <div class="gallery">
-        <figure>
-          <a href="assets/site-photo-shop-glassdoor.jpg?v=20261216" target="_blank" rel="noopener">
-            <img src="assets/site-photo-shop-glassdoor.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
-                 alt="형제열쇠 시공 사례 — 상가 유리문 샤시, 사무실 현관, 빌라·오피스텔 현관, 아파트 현관 디지털 도어락 4컷" />
-          </a>
-          <figcaption>상가 유리문 · 사무실 · 빌라 · 아파트 현관</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/site-photo-home-doorlock.jpg?v=20261216" target="_blank" rel="noopener">
-            <img src="assets/site-photo-home-doorlock.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
-                 alt="형제열쇠 시공 사례 — 아파트 현관문 디지털 도어락과 열쇠·태그키, 작업 장갑을 낀 기사 손" />
-          </a>
-          <figcaption>아파트 현관 디지털 도어락</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/site-photo-shop-rfid.jpg?v=20261216" target="_blank" rel="noopener">
-            <img src="assets/site-photo-shop-rfid.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
-                 alt="형제열쇠 시공 사례 — 상가·사무실 유리문 도어락과 RFID 카드키" />
-          </a>
-          <figcaption>상가·사무실 유리문 도어락</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/site-photo-pushpull-lock.jpg?v=20261216" target="_blank" rel="noopener">
-            <img src="assets/site-photo-pushpull-lock.jpg?v=20261216" width="760" height="1643" loading="lazy" decoding="async"
-                 alt="형제열쇠 시공 사례 — 짙은 회색 현관문에 설치된 블랙·샴페인골드 푸시풀 디지털 도어락과 카드키" />
-          </a>
-          <figcaption>푸시풀 디지털 도어락 설치</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/site-photo-auxiliary-lock.jpg?v=20261216" target="_blank" rel="noopener">
-            <img src="assets/site-photo-auxiliary-lock.jpg?v=20261216" width="760" height="1643" loading="lazy" decoding="async"
-                 alt="형제열쇠 시공 사례 — 철제 현관문 보조키(데드볼트)와 안전고리 설치, 공구가방과 전동드릴" />
-          </a>
-          <figcaption>보조키 · 안전고리 시공</figcaption>
-        </figure>
+        <div class="gallery-row gallery-row--three">
+          <figure class="is-wide">
+            <a href="assets/site-photo-shop-glassdoor.jpg?v=20261216" target="_blank" rel="noopener">
+              <img src="assets/site-photo-shop-glassdoor.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
+                   alt="형제열쇠 시공 사례 — 상가 유리문 샤시, 사무실 현관, 빌라·오피스텔 현관, 아파트 현관 디지털 도어락 4컷" />
+            </a>
+            <figcaption>상가 유리문 · 사무실 · 빌라 · 아파트 현관</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/site-photo-home-doorlock.jpg?v=20261216" target="_blank" rel="noopener">
+              <img src="assets/site-photo-home-doorlock.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
+                   alt="형제열쇠 시공 사례 — 아파트 현관문 디지털 도어락과 열쇠·태그키, 작업 장갑을 낀 기사 손" />
+            </a>
+            <figcaption>아파트 현관 디지털 도어락</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/site-photo-shop-rfid.jpg?v=20261216" target="_blank" rel="noopener">
+              <img src="assets/site-photo-shop-rfid.jpg?v=20261216" width="900" height="1200" loading="lazy" decoding="async"
+                   alt="형제열쇠 시공 사례 — 상가·사무실 유리문 도어락과 RFID 카드키" />
+            </a>
+            <figcaption>상가·사무실 유리문 도어락</figcaption>
+          </figure>
+        </div>
+        <div class="gallery-row gallery-row--few">
+          <figure>
+            <a href="assets/site-photo-pushpull-lock.jpg?v=20261216" target="_blank" rel="noopener">
+              <img src="assets/site-photo-pushpull-lock.jpg?v=20261216" width="760" height="1643" loading="lazy" decoding="async"
+                   alt="형제열쇠 시공 사례 — 짙은 회색 현관문에 설치된 블랙·샴페인골드 푸시풀 디지털 도어락과 카드키" />
+            </a>
+            <figcaption>푸시풀 디지털 도어락 설치</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/site-photo-auxiliary-lock.jpg?v=20261216" target="_blank" rel="noopener">
+              <img src="assets/site-photo-auxiliary-lock.jpg?v=20261216" width="760" height="1643" loading="lazy" decoding="async"
+                   alt="형제열쇠 시공 사례 — 철제 현관문 보조키(데드볼트)와 안전고리 설치, 공구가방과 전동드릴" />
+            </a>
+            <figcaption>보조키 · 안전고리 시공</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
