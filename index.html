@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>인천 서구 열쇠 24시 출장 | 형제열쇠 · 디지털 도어락·잠금해제</title>
-  <meta name="description" content="인천 서구 열쇠 전문 형제열쇠. 20년 이상 장인 경력으로 디지털 도어락·번호키, 보조키, 열쇠 복사, 자동차키, 잠금 해제(개문)를 24시 주·야 출장으로 도와드립니다. 연중무휴·당일 시공·후결제. 석남동·가정동·연희동·청라 등 인천 전지역 출장. 전화 010-4344-1313 / 032-578-4900." />
+  <meta name="description" content="인천 서구 열쇠 전문 형제열쇠. 20년 이상 장인 경력으로 디지털 도어락·번호키, 보조키, 열쇠 복사, 자동차키, 잠금 해제(개문)를 24시 주·야 출장으로 도와드립니다. 연중무휴·당일 시공·후결제. 석남동·가정동·신현동·가좌동·청라동 등 인천 서구 전지역 출장. 전화 010-4344-1313 / 032-578-4900." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="형제열쇠" />
   <meta name="theme-color" content="#122136" />
@@ -54,6 +54,17 @@
         "sameAs": ["https://blog.naver.com/cmchoi5835"],
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "인천광역시 서구" },
+          { "@type": "Place", "name": "인천광역시 서구 석남동" },
+          { "@type": "Place", "name": "인천광역시 서구 가정동" },
+          { "@type": "Place", "name": "인천광역시 서구 신현동" },
+          { "@type": "Place", "name": "인천광역시 서구 가좌동" },
+          { "@type": "Place", "name": "인천광역시 서구 연희동" },
+          { "@type": "Place", "name": "인천광역시 서구 청라동" },
+          { "@type": "Place", "name": "인천광역시 서구 검암동" },
+          { "@type": "Place", "name": "인천광역시 서구 경서동" },
+          { "@type": "Place", "name": "인천광역시 서구 검단동" },
+          { "@type": "Place", "name": "인천광역시 서구 원당동" },
+          { "@type": "Place", "name": "인천광역시 서구 아라동" },
           { "@type": "AdministrativeArea", "name": "인천광역시" }
         ],
         "address": {
@@ -114,7 +125,7 @@
             "name": "어느 지역까지 출장 가나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "인천 서구 석남동·가정동·연희동·청라 등과 인천 전지역으로 출장합니다."
+              "text": "인천 서구 석남동·가정동·신현동·가좌동·연희동·청라동·검암동·경서동·검단·원당·아라동 일대와 인천 전지역으로 출장합니다."
             }
           },
           {
@@ -320,6 +331,96 @@
     }
     .hero-sub strong { color: var(--navy); font-weight: 800; white-space: nowrap; }
     .hero-sub .nb { white-space: nowrap; }
+
+    /* ── 히어로 출장 우선지역 ─────────────── */
+    .hero-areas {
+      margin-top: 15px;
+      padding: 12px 13px 13px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1d3f66 0%, #122136 78%);
+      border: 1px solid rgba(255, 210, 87, 0.42);
+      box-shadow: 0 10px 24px rgba(18, 33, 54, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .hero-areas-title {
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-2);
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .hero-areas-title .ic { width: 14px; height: 14px; }
+    .hero-areas-note {
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .area-rank {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 560px) {
+      .area-rank { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 400px) {
+      .hero-areas { padding: 11px 11px 12px; }
+      .area-item { font-size: 12px; padding: 5px 7px; gap: 5px; }
+      .area-no { width: 16px; height: 16px; font-size: 9.5px; }
+    }
+    .area-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e9f1fa;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .area-no {
+      flex: 0 0 auto;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      background: rgba(255, 210, 87, 0.16);
+      border: 1px solid rgba(255, 210, 87, 0.45);
+      color: var(--gold-2);
+    }
+    .area-item.is-first {
+      background: linear-gradient(135deg, rgba(255, 210, 87, 0.28) 0%, rgba(246, 182, 10, 0.12) 100%);
+      border-color: rgba(255, 210, 87, 0.72);
+      color: #ffffff;
+      font-weight: 900;
+    }
+    .area-item.is-first .area-no {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      border-color: rgba(255, 255, 255, 0.8);
+      color: #17202e;
+    }
 
     /* ── 전화 버튼 카드 ────────────────────── */
     .cta-grid {
@@ -831,8 +932,23 @@
       <h1 id="hero-title">인천 서구 <span class="accent">열쇠</span> 24시 출장 · 형제열쇠</h1>
       <p class="hero-sub">
         20년 이상 장인의 손길로 <span class="nb">디지털 도어락</span>, <span class="nb">잠금 해제</span>, <span class="nb">보조키</span>, <span class="nb">자동차키</span>까지.
-        석남동·가정동·연희동·청라 등 <strong>인천 전지역</strong>으로 출장합니다.
+        <strong>인천 서구 전지역</strong>으로 24시 출장합니다.
       </p>
+
+      <div class="hero-areas" aria-label="인천 서구 출장 우선 지역">
+        <p class="hero-areas-title">
+          <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>인천 서구 출장 우선지역
+          <span class="hero-areas-note">인천 전지역 가능</span>
+        </p>
+        <ul class="area-rank">
+          <li class="area-item is-first"><span class="area-no" aria-hidden="true">1</span>석남동</li>
+          <li class="area-item"><span class="area-no" aria-hidden="true">2</span>가정동·신현동</li>
+          <li class="area-item"><span class="area-no" aria-hidden="true">3</span>가좌동·연희동</li>
+          <li class="area-item"><span class="area-no" aria-hidden="true">4</span>청라동</li>
+          <li class="area-item"><span class="area-no" aria-hidden="true">5</span>검암동·경서동</li>
+          <li class="area-item"><span class="area-no" aria-hidden="true">6</span>검단·원당·아라동</li>
+        </ul>
+      </div>
 
       <div class="cta-grid">
         <a class="call-card call-card--gold" href="tel:010-4344-1313" aria-label="빠른 출장·상담 010-4344-1313으로 전화 걸기">
@@ -942,7 +1058,7 @@
       <div class="info-rows">
         <div class="info-row">
           <span class="info-k">주요 출장지</span>
-          <span class="info-v">인천 서구 (석남동·가정동·연희동·청라 등)</span>
+          <span class="info-v">인천 서구 (석남동·가정동·신현동·가좌동·청라동 등)</span>
         </div>
         <div class="info-row">
           <span class="info-k">가능 지역</span>
@@ -964,8 +1080,15 @@
       <div class="region-chips" aria-label="출장 가능 지역">
         <span class="chip">석남동</span>
         <span class="chip">가정동</span>
+        <span class="chip">신현동</span>
+        <span class="chip">가좌동</span>
         <span class="chip">연희동</span>
-        <span class="chip">청라</span>
+        <span class="chip">청라동</span>
+        <span class="chip">검암동</span>
+        <span class="chip">경서동</span>
+        <span class="chip">검단동</span>
+        <span class="chip">원당동</span>
+        <span class="chip">아라동</span>
         <span class="chip">인천 전지역</span>
       </div>
     </section>
@@ -1016,7 +1139,7 @@
       </details>
       <details class="faq">
         <summary>어느 지역까지 출장 가나요?</summary>
-        <p>인천 서구 석남동·가정동·연희동·청라 등과 인천 전지역으로 출장합니다.</p>
+        <p>인천 서구 석남동·가정동·신현동·가좌동·연희동·청라동·검암동·경서동·검단·원당·아라동 일대와 인천 전지역으로 출장합니다.</p>
       </details>
       <details class="faq">
         <summary>어떤 일을 맡길 수 있나요?</summary>
@@ -1060,7 +1183,7 @@
     <footer class="site">
       <p><strong>형제열쇠</strong> — 인천 서구 열쇠 · 디지털 도어락 · 잠금 해제 전문</p>
       <p>휴대전화 010-4344-1313 · 매장 032-578-4900</p>
-      <p>24시 주·야 출장 대기 / 연중무휴 / 당일 시공 / 후결제 · 출장 지역: 인천 서구 및 인천 전지역</p>
+      <p>24시 주·야 출장 대기 / 연중무휴 / 당일 시공 / 후결제 · 출장 지역: 인천 서구(석남동·가정동·신현동·가좌동·연희동·청라동·검암동·경서동·검단·원당·아라동) 및 인천 전지역</p>
       <div class="foot-links">
         <a href="tel:010-4344-1313">전화 걸기</a>
         <a href="https://blog.naver.com/cmchoi5835" target="_blank" rel="noopener">네이버 블로그</a>
