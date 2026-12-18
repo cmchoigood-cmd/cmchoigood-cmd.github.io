@@ -470,9 +470,10 @@
       'var n=0;' +
       '[].slice.call(document.querySelectorAll("input,textarea")).forEach(function(el){' +
       'var ty=(el.type||"").toLowerCase();' +
-      'if(ty==="hidden"||ty==="checkbox"||ty==="radio"||ty==="file"||ty==="submit"||ty==="button"||el.disabled||el.readOnly)return;' +
+      'if(ty==="hidden"||ty==="checkbox"||ty==="radio"||ty==="file"||ty==="submit"||ty==="button"||ty==="email"||ty==="password"||ty==="url"||ty==="search"||ty==="number"||ty==="date"||ty==="month"||ty==="week"||ty==="time"||ty==="datetime-local"||el.disabled||el.readOnly)return;' +
       'if((el.value||"").trim())return;' +
       'var s=((el.name||"")+" "+(el.id||"")+" "+(el.placeholder||"")+" "+txt(el)).toLowerCase();' +
+      'if(/이메일|email|e-mail|메일/i.test(s))return;' +
       'var k="";' +
       'for(var i=0;i<R.length;i++){if(R[i][1].test(s)){k=R[i][0];break;}}' +
       'if(!k||!d[k])return;' +
@@ -496,7 +497,7 @@
     var missing = bookmarkletMissing();
     if (missing.length) {
       codeBox.value = '';
-      status.textContent = '북마클릿을 만들려면 ' + missing.join('·') + '을(를) 먼저 입력해 주세요.';
+      status.textContent = '북마클릿을 만들려면 ' + missing.join('·') + ' 입력이 필요해요.';
       status.className = 'bm-status is-warn';
       return false;
     }
@@ -580,7 +581,7 @@
         var ready = updateBookmarklet();
         if (!ready) {
           var missing = bookmarkletMissing();
-          flashBmSaved(missing.join('·') + '을(를) 입력하면 만들어져요');
+          flashBmSaved(missing.join('·') + ' 입력이 필요해요');
           var firstId = missing[0] === '이름' ? 'qc-name' : (missing[0] === '연락처' ? 'qc-phone' : 'qc-comment');
           var firstInput = document.getElementById(firstId);
           if (firstInput) firstInput.focus();
