@@ -25,7 +25,6 @@
     events: [],
     updatedAt: '',
     baseDate: '',
-    category: 'all',
     eventType: 'all',
     quick: { nologin: false, today: false, winners100: false },
     query: '',
@@ -134,7 +133,6 @@
   }
   function matchesAll(ev, info) {
     if (info.expired) return false;
-    if (state.category !== 'all' && ev.category !== state.category) return false;
     if (state.eventType !== 'all' && ev.eventType !== state.eventType) return false;
     return matchesQuick(ev, info, null);
   }
@@ -310,25 +308,10 @@
       line.appendChild(el('span', 'done-summary', '✓ 참여 완료 ' + doneCount + '건'));
     }
 
-    // category chip counts (search + eventType + quick)
-    var catCounts = { all: 0, public: 0, corporate: 0, research: 0 };
-    active.forEach(function (ev) {
-      var info = deadlineInfo(ev, now);
-      if (state.eventType !== 'all' && ev.eventType !== state.eventType) return;
-      if (!matchesQuick(ev, info, null)) return;
-      catCounts.all++;
-      if (catCounts[ev.category] !== undefined) catCounts[ev.category]++;
-    });
-    setCount('count-cat-all', catCounts.all);
-    setCount('count-cat-public', catCounts.public);
-    setCount('count-cat-corporate', catCounts.corporate);
-    setCount('count-cat-research', catCounts.research);
-
-    // eventType chip counts (search + category + quick)
+    // eventType chip counts (search + quick)
     var typeCounts = { all: 0, survey: 0, prize: 0 };
     active.forEach(function (ev) {
       var info = deadlineInfo(ev, now);
-      if (state.category !== 'all' && ev.category !== state.category) return;
       if (!matchesQuick(ev, info, null)) return;
       typeCounts.all++;
       if (typeCounts[ev.eventType] !== undefined) typeCounts[ev.eventType]++;
@@ -337,13 +320,12 @@
     setCount('count-type-survey', typeCounts.survey);
     setCount('count-type-prize', typeCounts.prize);
 
-    // quick chip counts (search + category + eventType + other quick chips)
+    // quick chip counts (search + eventType + other quick chips)
     var quickKeys = ['nologin', 'today', 'winners100'];
     quickKeys.forEach(function (key) {
       var c = 0;
       active.forEach(function (ev) {
         var info = deadlineInfo(ev, now);
-        if (state.category !== 'all' && ev.category !== state.category) return;
         if (state.eventType !== 'all' && ev.eventType !== state.eventType) return;
         if (!matchesQuick(ev, info, key)) return;
         if (!quickConditionMet(ev, info, key)) return;
@@ -353,11 +335,6 @@
     });
 
     // chip selected states
-    document.querySelectorAll('#filter-category .chip').forEach(function (chip) {
-      var activeChip = chip.getAttribute('data-category') === state.category;
-      chip.classList.toggle('is-active', activeChip);
-      chip.setAttribute('aria-pressed', activeChip ? 'true' : 'false');
-    });
     document.querySelectorAll('#filter-eventtype .chip').forEach(function (chip) {
       var activeChip = chip.getAttribute('data-eventtype') === state.eventType;
       chip.classList.toggle('is-active', activeChip);
@@ -625,12 +602,6 @@
       render();
     });
 
-    document.querySelectorAll('#filter-category .chip').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        state.category = chip.getAttribute('data-category') || 'all';
-        render();
-      });
-    });
     document.querySelectorAll('#filter-eventtype .chip').forEach(function (chip) {
       chip.addEventListener('click', function () {
         state.eventType = chip.getAttribute('data-eventtype') || 'all';

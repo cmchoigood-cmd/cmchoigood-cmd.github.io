@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d4ed8">
   <title>오늘의 설문·이벤트 모아 | 공공기관·지자체 알짜 경품 설문</title>
-  <meta name="description" content="공공기관·지자체·기업·연구기관이 여는 알짜 설문·경품 이벤트를 매일 모아 정리합니다. 주최 유형(공공·지자체/기업·브랜드/대학·연구), 형태(설문/경품·퀴즈), 로그인 불필요·오늘 마감·당첨 100명+ 필터와 내 정보 빠른 복사 도우미로 10초 만에 응모하세요.">
+  <meta name="description" content="공공기관·지자체·기업·연구기관이 여는 알짜 설문·경품 이벤트를 매일 모아 정리합니다. 형태(설문/경품·퀴즈), 로그인 불필요·오늘 마감·당첨 100명+ 필터와 내 정보 빠른 복사 도우미로 10초 만에 응모하세요.">
   <meta property="og:title" content="오늘의 설문·이벤트 모아">
-  <meta property="og:description" content="공공기관·지자체·기업·연구기관 알짜 경품 설문을 한눈에. 주최 유형·형태·조건 필터와 빠른 복사 도우미 제공.">
+  <meta property="og:description" content="공공기관·지자체·기업·연구기관 알짜 경품 설문을 한눈에. 형태·조건 필터와 빠른 복사 도우미 제공.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
   <style>
@@ -229,13 +229,14 @@
     }
     .qc-tip-list li b { color: #7a4700; }
     .qc-tip-sub { color: #8a5200; font-weight: 600; }
-    .qc-fields { display: grid; gap: 10px; }
+    .qc-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     @media (min-width: 860px) {
-      .qc-fields { grid-template-columns: 1fr 1fr 1fr; align-items: end; }
+      .qc-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
       .qc-field.qc-wide { grid-column: 1 / -1; }
     }
+    .qc-field { min-width: 0; }
     .qc-field label { display: block; margin-bottom: 4px; font-size: .8rem; font-weight: 700; color: var(--muted); }
-    .qc-input-row { display: flex; gap: 6px; }
+    .qc-input-row { display: flex; gap: 6px; min-width: 0; }
     .qc-input-row input {
       flex: 1;
       min-width: 0;
@@ -422,7 +423,7 @@
     .done-summary { font-weight: 600; color: var(--ok-ink); }
 
     /* Cards */
-    .event-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    .event-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 700px) { .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
     @media (min-width: 1040px) { .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .card {
@@ -430,11 +431,14 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
+      max-width: 100%;
       padding: 16px;
       border-radius: var(--radius);
       background: var(--surface);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
       transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
     }
     .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
@@ -444,7 +448,10 @@
       justify-content: space-between;
       align-self: start;
       gap: 10px;
+      min-width: 0;
+      max-width: 100%;
       padding: 12px 16px;
+      overflow: hidden;
       border-color: #9fdcbc;
       background: #f5fcf8;
     }
@@ -456,8 +463,9 @@
     .card.is-done .card-note,
     .card.is-done .card-actions { display: none; }
     .card.is-done .card-title {
-      flex: 1;
+      flex: 1 1 0%;
       min-width: 0;
+      max-width: 100%;
       font-size: .88rem;
       color: var(--muted);
       white-space: nowrap;
@@ -465,17 +473,19 @@
       text-overflow: ellipsis;
     }
     .card.is-expired { opacity: .62; }
-    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
     .badge {
       display: inline-flex; align-items: center;
+      max-width: 100%;
       padding: 4px 9px;
       border-radius: 999px;
       font-size: .74rem;
       font-weight: 800;
       letter-spacing: -.01em;
       line-height: 1.3;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .badge-login.ok { background: var(--ok-bg); color: var(--ok-ink); }
     .badge-login.need { background: var(--warn-bg); color: var(--warn-ink); }
@@ -488,6 +498,7 @@
     .badge-type.prize { background: #fce7f3; color: #9d174d; }
     .done-toggle {
       flex: none;
+      margin-left: auto;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -502,17 +513,17 @@
     .done-toggle:hover { background: #f1f5fb; }
     .done-toggle input { width: 18px; height: 18px; margin: 0; accent-color: #059669; cursor: pointer; }
     .card.is-done .done-toggle { color: var(--ok-ink); }
-    .card-title { margin: 0; font-size: 1.06rem; line-height: 1.42; letter-spacing: -.02em; }
-    .organizer { margin: -4px 0 0; font-size: .84rem; font-weight: 700; color: #3a4a6b; }
-    .facts { margin: 0; display: grid; gap: 8px; padding: 12px 0 0; border-top: 1px dashed var(--line); }
-    .fact { display: grid; grid-template-columns: 84px 1fr; gap: 8px; align-items: start; font-size: .86rem; }
+    .card-title { margin: 0; min-width: 0; max-width: 100%; font-size: 1.06rem; line-height: 1.42; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .organizer { margin: -4px 0 0; min-width: 0; max-width: 100%; font-size: .84rem; font-weight: 700; color: #3a4a6b; overflow-wrap: anywhere; }
+    .facts { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; padding: 12px 0 0; border-top: 1px dashed var(--line); }
+    .fact { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; align-items: start; min-width: 0; font-size: .86rem; }
     .fact dt { color: var(--muted); font-weight: 600; }
-    .fact dd { margin: 0; font-weight: 600; color: #22304e; min-width: 0; }
-    .prize-line { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
-    .winner-pill { display: inline-flex; padding: 2px 8px; border-radius: 999px; background: #eef3ff; color: var(--brand-dark); font-size: .76rem; font-weight: 800; white-space: nowrap; }
-    .fact-sub { display: block; margin-top: 2px; font-size: .78rem; font-weight: 500; color: var(--muted); }
-    .card-note { margin: 0; padding: 9px 11px; border-radius: 10px; background: #f6f8fc; color: #4e5c76; font-size: .79rem; line-height: 1.5; }
-    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: auto; padding-top: 4px; }
+    .fact dd { margin: 0; font-weight: 600; color: #22304e; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .prize-line { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; min-width: 0; max-width: 100%; }
+    .winner-pill { display: inline-flex; max-width: 100%; padding: 2px 8px; border-radius: 999px; background: #eef3ff; color: var(--brand-dark); font-size: .76rem; font-weight: 800; white-space: nowrap; }
+    .fact-sub { display: block; margin-top: 2px; font-size: .78rem; font-weight: 500; color: var(--muted); overflow-wrap: anywhere; }
+    .card-note { margin: 0; padding: 9px 11px; border-radius: 10px; background: #f6f8fc; color: #4e5c76; font-size: .79rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; margin-top: auto; padding-top: 4px; }
     .apply-btn {
       flex: 1 1 auto;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -674,15 +685,6 @@
         <span class="search-icon" aria-hidden="true">🔍</span>
         <input id="search" type="search" enterkeyhint="search" placeholder="기관명·제목·경품 검색 (예: 인천, 네이버페이, 양평)" aria-label="기관명, 제목, 경품 키워드 검색">
       </div>
-      <div class="filter-row" role="group" aria-label="주최 유형 필터">
-        <span class="filter-label" aria-hidden="true">주최</span>
-        <div class="chips" id="filter-category">
-          <button type="button" class="chip is-active" data-category="all" aria-pressed="true">전체 <span class="chip-count" id="count-cat-all">-</span></button>
-          <button type="button" class="chip" data-category="public" aria-pressed="false">공공·지자체 <span class="chip-count" id="count-cat-public">-</span></button>
-          <button type="button" class="chip" data-category="corporate" aria-pressed="false">기업·브랜드 <span class="chip-count" id="count-cat-corporate">-</span></button>
-          <button type="button" class="chip" data-category="research" aria-pressed="false">대학·연구 <span class="chip-count" id="count-cat-research">-</span></button>
-        </div>
-      </div>
       <div class="filter-row" role="group" aria-label="이벤트 형태 필터">
         <span class="filter-label" aria-hidden="true">형태</span>
         <div class="chips" id="filter-eventtype">
@@ -727,6 +729,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=20261218e" defer></script>
+  <script src="app.js?v=20261219a" defer></script>
 </body>
 </html>
