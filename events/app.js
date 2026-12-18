@@ -12,12 +12,23 @@
   };
   var PRESET_COMMENT = '유익한 설문 감사합니다. 앞으로도 좋은 정책 부탁드립니다.';
   var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+  var CATEGORY_LABELS = {
+    public: '공공·지자체',
+    corporate: '기업·브랜드',
+    research: '대학·연구'
+  };
+  var EVENT_TYPE_LABELS = {
+    survey: '설문',
+    prize: '경품·퀴즈'
+  };
 
   var state = {
     events: [],
     updatedAt: '',
     baseDate: '',
-    filter: 'all',
+    category: 'all',
+    eventType: 'all',
+    quick: { nologin: false, today: false, winners100: false },
     query: '',
     done: {},
     profile: { name: '', phone: '', comment: '' }
@@ -77,7 +88,7 @@
     if (isNaN(date.getTime())) return '';
     var p = kstParts(date);
     var week = ['일', '월', '화', '수', '목', '금', '토'][new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()];
-    return p.m + '.' + p.d + '(' + week + ')';
+    return p.y + '.' + p.m + '.' + p.d + '(' + week + ')';
   }
   function deadlineInfo(ev, now) {
     var dl = new Date(ev.deadline);
@@ -108,12 +119,25 @@
     var terms = query.split(' ').filter(Boolean);
     return terms.every(function (term) { return haystack.indexOf(term) !== -1; });
   }
-  function matchesFilter(ev, info, filter) {
-    if (info.expired) return false;
-    if (filter === 'nologin') return !ev.loginRequired;
-    if (filter === 'today') return info.isToday;
-    if (filter === 'winners100') return Number(ev.winners) >= 100;
+  function quickConditionMet(ev, info, key) {
+    if (key === 'nologin') return !ev.loginRequired;
+    if (key === 'today') return info.isToday;
+    if (key === 'winners100') return Number(ev.winners) >= 100;
     return true;
+  }
+  function matchesQuick(ev, info, skipKey) {
+    var keys = ['nologin', 'today', 'winners100'];
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (state.quick[key] && key !== skipKey && !quickConditionMet(ev, info, key)) return false;
+    }
+    return true;
+  }
+  function matchesAll(ev, info) {
+    if (info.expired) return false;
+    if (state.category !== 'all' && ev.category !== state.category) return false;
+    if (state.eventType !== 'all' && ev.eventType !== state.eventType) return false;
+    return matchesQuick(ev, info, null);
   }
 
   /* ---------- card renderer ---------- */
@@ -123,6 +147,8 @@
     if (isDone) card.classList.add('is-done');
     if (info.expired) card.classList.add('is-expired');
     card.dataset.id = ev.id;
+    card.dataset.category = ev.category || 'public';
+    card.dataset.eventType = ev.eventType || 'survey';
     card.dataset.loginRequired = ev.loginRequired ? 'true' : 'false';
     card.dataset.winners = String(ev.winners || 0);
     card.dataset.deadlineState = info.isToday ? 'today' : (info.expired ? 'expired' : 'dday');
@@ -130,6 +156,11 @@
     // top badges + done toggle
     var top = el('div', 'card-top');
     var badges = el('div', 'badges');
+
+    var typeKey = EVENT_TYPE_LABELS[ev.eventType] ? ev.eventType : 'survey';
+    var typeBadge = el('span', 'badge badge-type ' + typeKey, EVENT_TYPE_LABELS[typeKey]);
+    typeBadge.title = '이벤트 형태 · ' + EVENT_TYPE_LABELS[typeKey] + (catLabel(ev) ? ' / 주최 ' + catLabel(ev) : '');
+    badges.appendChild(typeBadge);
 
     var loginBadge = el('span', 'badge badge-login ' + (ev.loginRequired ? 'need' : 'ok'),
       ev.loginRequired ? '로그인 필요' : '로그인 불필요');
@@ -168,7 +199,10 @@
 
     // title + organizer
     card.appendChild(el('h2', 'card-title', ev.title));
-    card.appendChild(el('p', 'organizer', '🏛️ ' + ev.organizer));
+    var orgLine = '🏛️ ' + ev.organizer;
+    var catText = catLabel(ev);
+    if (catText) orgLine += ' · ' + catText;
+    card.appendChild(el('p', 'organizer', orgLine));
 
     // facts
     var facts = el('dl', 'facts');
@@ -242,49 +276,99 @@
     return card;
   }
 
-  /* ---------- render ---------- */
+  function catLabel(ev) {
+    return CATEGORY_LABELS[ev.category] || '';
+  }
+
+  /* ---------- result line + chip counts ---------- */
+  function setCount(id, value) {
+    var node = document.getElementById(id);
+    if (node) node.textContent = value;
+  }
   function updateResultLine() {
     var now = new Date();
     var searchMatched = state.events.filter(function (ev) { return matchesQuery(ev, state.query); });
-    var activeCount = 0;
-    searchMatched.forEach(function (ev) {
-      if (!deadlineInfo(ev, now).expired) activeCount++;
-    });
-    var shown = searchMatched.filter(function (ev) {
-      return matchesFilter(ev, deadlineInfo(ev, now), state.filter);
-    });
-    var expiredHidden = state.events.filter(function (ev) {
-      return deadlineInfo(ev, now).expired && matchesQuery(ev, state.query);
-    }).length;
+    var active = searchMatched.filter(function (ev) { return !deadlineInfo(ev, now).expired; });
+    var shown = active.filter(function (ev) { return matchesAll(ev, deadlineInfo(ev, now)); });
+    var expiredHidden = searchMatched.length - active.length;
     var doneCount = Object.keys(state.done).filter(function (k) { return state.done[k]; }).length;
 
     var line = document.getElementById('result-line');
     line.textContent = '';
-    var strong = el('strong', null, shown.length + '개 이벤트');
-    line.appendChild(document.createTextNode('표시 중 · '));
-    line.appendChild(strong);
-    line.appendChild(document.createTextNode(' (검색 결과 ' + activeCount + '개' + (expiredHidden ? ' · 마감 ' + expiredHidden + '건 제외' : '') + ')'));
+    line.appendChild(document.createTextNode('열린 이벤트 ' + active.length + '개 · '));
+    line.appendChild(el('strong', null, '표시 ' + shown.length + '개'));
+    if (expiredHidden > 0) line.appendChild(document.createTextNode(' · 마감 ' + expiredHidden + '건 제외'));
     if (doneCount > 0) {
       line.appendChild(document.createTextNode(' '));
       line.appendChild(el('span', 'done-summary', '✓ 참여 완료 ' + doneCount + '건'));
     }
 
-    // tab counts reflect the current search (not the active tab)
-    var counts = { all: 0, nologin: 0, today: 0, winners100: 0 };
-    searchMatched.forEach(function (ev) {
+    // category chip counts (search + eventType + quick)
+    var catCounts = { all: 0, public: 0, corporate: 0, research: 0 };
+    active.forEach(function (ev) {
       var info = deadlineInfo(ev, now);
-      if (info.expired) return;
-      counts.all++;
-      if (!ev.loginRequired) counts.nologin++;
-      if (info.isToday) counts.today++;
-      if (Number(ev.winners) >= 100) counts.winners100++;
+      if (state.eventType !== 'all' && ev.eventType !== state.eventType) return;
+      if (!matchesQuick(ev, info, null)) return;
+      catCounts.all++;
+      if (catCounts[ev.category] !== undefined) catCounts[ev.category]++;
     });
-    document.getElementById('count-all').textContent = counts.all;
-    document.getElementById('count-nologin').textContent = counts.nologin;
-    document.getElementById('count-today').textContent = counts.today;
-    document.getElementById('count-winners100').textContent = counts.winners100;
+    setCount('count-cat-all', catCounts.all);
+    setCount('count-cat-public', catCounts.public);
+    setCount('count-cat-corporate', catCounts.corporate);
+    setCount('count-cat-research', catCounts.research);
+
+    // eventType chip counts (search + category + quick)
+    var typeCounts = { all: 0, survey: 0, prize: 0 };
+    active.forEach(function (ev) {
+      var info = deadlineInfo(ev, now);
+      if (state.category !== 'all' && ev.category !== state.category) return;
+      if (!matchesQuick(ev, info, null)) return;
+      typeCounts.all++;
+      if (typeCounts[ev.eventType] !== undefined) typeCounts[ev.eventType]++;
+    });
+    setCount('count-type-all', typeCounts.all);
+    setCount('count-type-survey', typeCounts.survey);
+    setCount('count-type-prize', typeCounts.prize);
+
+    // quick chip counts (search + category + eventType + other quick chips)
+    var quickKeys = ['nologin', 'today', 'winners100'];
+    quickKeys.forEach(function (key) {
+      var c = 0;
+      active.forEach(function (ev) {
+        var info = deadlineInfo(ev, now);
+        if (state.category !== 'all' && ev.category !== state.category) return;
+        if (state.eventType !== 'all' && ev.eventType !== state.eventType) return;
+        if (!matchesQuick(ev, info, key)) return;
+        if (!quickConditionMet(ev, info, key)) return;
+        c++;
+      });
+      setCount('count-quick-' + key, c);
+    });
+
+    // chip selected states
+    document.querySelectorAll('#filter-category .chip').forEach(function (chip) {
+      var activeChip = chip.getAttribute('data-category') === state.category;
+      chip.classList.toggle('is-active', activeChip);
+      chip.setAttribute('aria-pressed', activeChip ? 'true' : 'false');
+    });
+    document.querySelectorAll('#filter-eventtype .chip').forEach(function (chip) {
+      var activeChip = chip.getAttribute('data-eventtype') === state.eventType;
+      chip.classList.toggle('is-active', activeChip);
+      chip.setAttribute('aria-pressed', activeChip ? 'true' : 'false');
+    });
+    var anyQuick = false;
+    document.querySelectorAll('#filter-quick .chip-toggle').forEach(function (chip) {
+      var key = chip.getAttribute('data-quick');
+      var on = !!state.quick[key];
+      if (on) anyQuick = true;
+      chip.classList.toggle('is-on', on);
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var reset = document.getElementById('filter-reset');
+    if (reset) reset.hidden = !anyQuick;
   }
 
+  /* ---------- render ---------- */
   function render() {
     var now = new Date();
     var list = document.getElementById('event-list');
@@ -294,7 +378,7 @@
     var matched = state.events
       .filter(function (ev) { return matchesQuery(ev, state.query); })
       .map(function (ev) { return { ev: ev, info: deadlineInfo(ev, now) }; })
-      .filter(function (item) { return matchesFilter(item.ev, item.info, state.filter); })
+      .filter(function (item) { return matchesAll(item.ev, item.info); })
       .sort(function (a, b) {
         var ta = new Date(a.ev.deadline).getTime();
         var tb = new Date(b.ev.deadline).getTime();
@@ -408,17 +492,34 @@
       state.query = normalize(search.value);
       render();
     });
-    document.querySelectorAll('.tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        state.filter = tab.getAttribute('data-filter') || 'all';
-        document.querySelectorAll('.tab').forEach(function (t) {
-          var active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
+
+    document.querySelectorAll('#filter-category .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state.category = chip.getAttribute('data-category') || 'all';
         render();
       });
     });
+    document.querySelectorAll('#filter-eventtype .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state.eventType = chip.getAttribute('data-eventtype') || 'all';
+        render();
+      });
+    });
+    document.querySelectorAll('#filter-quick .chip-toggle').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var key = chip.getAttribute('data-quick');
+        if (!key) return;
+        state.quick[key] = !state.quick[key];
+        render();
+      });
+    });
+    var reset = document.getElementById('filter-reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        state.quick = { nologin: false, today: false, winners100: false };
+        render();
+      });
+    }
   }
 
   /* ---------- boot ---------- */

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d4ed8">
   <title>오늘의 설문·이벤트 모아 | 공공기관·지자체 알짜 경품 설문</title>
-  <meta name="description" content="공공기관·지자체가 여는 알짜 설문·경품 이벤트를 매일 모아 정리합니다. 로그인 불필요·오늘 마감·당첨 100명+ 필터와 내 정보 빠른 복사 도우미로 10초 만에 응모하세요.">
+  <meta name="description" content="공공기관·지자체·기업·연구기관이 여는 알짜 설문·경품 이벤트를 매일 모아 정리합니다. 주최 유형(공공·지자체/기업·브랜드/대학·연구), 형태(설문/경품·퀴즈), 로그인 불필요·오늘 마감·당첨 100명+ 필터와 내 정보 빠른 복사 도우미로 10초 만에 응모하세요.">
   <meta property="og:title" content="오늘의 설문·이벤트 모아">
-  <meta property="og:description" content="공공기관·지자체 알짜 경품 설문을 한눈에. 로그인 불필요·오늘 마감·당첨 100명+ 필터 제공.">
+  <meta property="og:description" content="공공기관·지자체·기업·연구기관 알짜 경품 설문을 한눈에. 주최 유형·형태·조건 필터와 빠른 복사 도우미 제공.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
   <style>
@@ -228,52 +228,97 @@
 
     /* Controls */
     .controls {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      margin: 14px -6px 0;
-      padding: 10px 6px;
-      background: rgba(244, 246, 251, .9);
-      backdrop-filter: blur(10px);
+      margin: 14px 0 0;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
     }
     .search-wrap { position: relative; }
-    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: .6; pointer-events: none; }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: .6; pointer-events: none; }
     #search {
       width: 100%;
-      height: 48px;
-      padding: 0 14px 0 42px;
-      border-radius: 14px;
+      height: 44px;
+      padding: 0 12px 0 40px;
+      border-radius: 12px;
       border: 1px solid #d5dceb;
-      background: #fff;
-      box-shadow: 0 2px 8px rgba(21, 32, 59, .04);
-      font-size: 1rem;
+      background: #fbfcfe;
+      font-size: .95rem;
       color: var(--ink);
       -webkit-appearance: none;
       appearance: none;
     }
-    #search:focus { outline: 2px solid rgba(29, 78, 216, .3); border-color: var(--brand); }
-    .tabs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
+    #search:focus { outline: 2px solid rgba(29, 78, 216, .3); border-color: var(--brand); background: #fff; }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .filter-label {
+      flex: none;
+      width: 34px;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: -.01em;
+    }
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+      overflow-x: auto;
+      padding: 2px 2px 3px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
       flex: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 14px;
+      gap: 4px;
+      height: 34px;
+      padding: 0 11px;
       border-radius: 999px;
       border: 1px solid #d5dceb;
       background: #fff;
       color: #33415c;
-      font-size: .88rem;
+      font-size: .82rem;
       font-weight: 700;
       white-space: nowrap;
-      transition: background .15s ease, color .15s ease, border-color .15s ease;
+      transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
     }
-    .tab:hover { border-color: #aebfe6; }
-    .tab.is-active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, .25); }
-    .tab-count { font-size: .74rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #eef2f9; color: #4a5875; }
-    .tab.is-active .tab-count { background: rgba(255, 255, 255, .22); color: #fff; }
+    .chip:hover { border-color: #aebfe6; }
+    .chip.is-active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 3px 10px rgba(29, 78, 216, .22); }
+    .chip.chip-toggle.is-on { background: #e8efff; border-color: #7ea2f0; color: var(--brand-dark); }
+    .chip.chip-toggle.is-on::before { content: "✓"; font-size: .74rem; font-weight: 900; }
+    .chip-count { font-size: .7rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; background: #eef2f9; color: #4a5875; }
+    .chip.is-active .chip-count { background: rgba(255, 255, 255, .22); color: #fff; }
+    .chip.chip-toggle.is-on .chip-count { background: #fff; color: var(--brand-dark); }
+    .chip-reset {
+      flex: none;
+      height: 34px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #6a768e;
+      font-size: .76rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: #b9c3d6;
+    }
+    .chip-reset:hover { color: var(--brand-dark); }
+    .chip-reset[hidden] { display: none; }
+    @media (min-width: 720px) {
+      .controls { padding: 14px 16px; }
+      .filter-label { width: 40px; font-size: .78rem; }
+    }
 
     .result-line { margin: 4px 4px 12px; font-size: .84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
     .result-line strong { color: var(--ink); }
@@ -316,6 +361,8 @@
     .badge-deadline.dday { background: var(--dday-bg); color: var(--dday-ink); }
     .badge-deadline.expired { background: #eceff4; color: #64708a; }
     .badge-target { background: var(--target-bg); color: var(--target-ink); }
+    .badge-type.survey { background: #eef2ff; color: #3730a3; }
+    .badge-type.prize { background: #fce7f3; color: #9d174d; }
     .done-toggle {
       flex: none;
       display: inline-flex;
@@ -466,11 +513,31 @@
         <span class="search-icon" aria-hidden="true">🔍</span>
         <input id="search" type="search" enterkeyhint="search" placeholder="기관명·제목·경품 검색 (예: 인천, 네이버페이, 양평)" aria-label="기관명, 제목, 경품 키워드 검색">
       </div>
-      <div class="tabs" role="tablist" aria-label="이벤트 필터">
-        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">전체 <span class="tab-count" id="count-all">-</span></button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="nologin">로그인 불필요 <span class="tab-count" id="count-nologin">-</span></button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="today">오늘 마감 <span class="tab-count" id="count-today">-</span></button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="winners100">당첨 100명+ <span class="tab-count" id="count-winners100">-</span></button>
+      <div class="filter-row" role="group" aria-label="주최 유형 필터">
+        <span class="filter-label" aria-hidden="true">주최</span>
+        <div class="chips" id="filter-category">
+          <button type="button" class="chip is-active" data-category="all" aria-pressed="true">전체 <span class="chip-count" id="count-cat-all">-</span></button>
+          <button type="button" class="chip" data-category="public" aria-pressed="false">공공·지자체 <span class="chip-count" id="count-cat-public">-</span></button>
+          <button type="button" class="chip" data-category="corporate" aria-pressed="false">기업·브랜드 <span class="chip-count" id="count-cat-corporate">-</span></button>
+          <button type="button" class="chip" data-category="research" aria-pressed="false">대학·연구 <span class="chip-count" id="count-cat-research">-</span></button>
+        </div>
+      </div>
+      <div class="filter-row" role="group" aria-label="이벤트 형태 필터">
+        <span class="filter-label" aria-hidden="true">형태</span>
+        <div class="chips" id="filter-eventtype">
+          <button type="button" class="chip is-active" data-eventtype="all" aria-pressed="true">전체 <span class="chip-count" id="count-type-all">-</span></button>
+          <button type="button" class="chip" data-eventtype="survey" aria-pressed="false">설문 <span class="chip-count" id="count-type-survey">-</span></button>
+          <button type="button" class="chip" data-eventtype="prize" aria-pressed="false">경품·퀴즈 <span class="chip-count" id="count-type-prize">-</span></button>
+        </div>
+      </div>
+      <div class="filter-row" role="group" aria-label="빠른 조건 필터">
+        <span class="filter-label" aria-hidden="true">조건</span>
+        <div class="chips" id="filter-quick">
+          <button type="button" class="chip chip-toggle" data-quick="nologin" aria-pressed="false">로그인 불필요 <span class="chip-count" id="count-quick-nologin">-</span></button>
+          <button type="button" class="chip chip-toggle" data-quick="today" aria-pressed="false">오늘 마감 <span class="chip-count" id="count-quick-today">-</span></button>
+          <button type="button" class="chip chip-toggle" data-quick="winners100" aria-pressed="false">당첨 100명+ <span class="chip-count" id="count-quick-winners100">-</span></button>
+          <button type="button" class="chip-reset" id="filter-reset" hidden>초기화</button>
+        </div>
       </div>
     </section>
 

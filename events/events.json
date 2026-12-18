@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-18T18:45:00+09:00",
+  "updatedAt": "2026-12-18T18:48:00+09:00",
   "baseDate": "2026-12-18",
   "title": "오늘의 설문·이벤트 모아",
   "subtitle": "공공기관·지자체 알짜 경품 설문",
-  "sourceNote": "공공기관·지자체 공개 공고 및 이벤트 모음(모아픽·한푼줍줍)을 교차 확인하고, 각 공식 페이지·설문 링크를 2026-12-18에 직접 확인해 정리했습니다.",
+  "sourceNote": "공공기관·지자체·기업·연구기관 공개 공고 및 이벤트 모음(모아픽·한푼줍줍 등)을 교차 확인하고, 각 공식 페이지·설문 링크를 2026-12-18에 직접 확인해 정리했습니다.",
   "events": [
     {
       "id": "yp-pr-2026",
@@ -26,7 +26,9 @@
       "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yangpyeong63&logNo=224508764846",
       "sourceLabel": "양평군 공식 블로그 공고",
       "announceDate": "2026-12-23",
-      "notes": "11문항 + 연락처·개인정보 동의. 당첨자 발표 12.23(수)."
+      "notes": "11문항 + 연락처·개인정보 동의. 당첨자 발표 12.23(수).",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "ktc-survey-2026",
@@ -49,30 +51,9 @@
       "sourceUrl": "https://www.ktc.go.kr/noticeView.do?bbsId=313&menuId=0&pageIndex=1",
       "sourceLabel": "무역위원회 공지사항",
       "announceDate": null,
-      "notes": "당첨자 발표는 무역위원회 홈페이지 공지 예정."
-    },
-    {
-      "id": "icn-tour-sns-2026",
-      "title": "2026 인천관광공사 SNS 채널 만족도 조사 이벤트",
-      "organizer": "인천관광공사",
-      "prize": "메가MGC커피 핫 아메리카노",
-      "winners": 50,
-      "winnerNote": "50명 추첨",
-      "estimatedMinutes": 6,
-      "deadline": "2026-12-20T23:30:00+09:00",
-      "deadlineNote": "12.20(일) 23:30",
-      "loginRequired": false,
-      "loginNote": "로그인 없이 바로 응모 (네이버 폼)",
-      "targetBadge": "전국민",
-      "targetDetail": "누구나 (거주 지역 무관)",
-      "region": "인천",
-      "method": "네이버 폼 (총 11단계)",
-      "url": "https://form.naver.com/response/ATYFIGQHErI",
-      "urlLabel": "네이버 폼 설문 바로가기",
-      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=discoverincheon&logNo=224501435853",
-      "sourceLabel": "인천관광공사 공식 블로그",
-      "announceDate": "2026-12-23",
-      "notes": "인천관광공사 공식 인스타그램 채널 이벤트 · 비공개 계정은 당첨 제외될 수 있음. 발표 12.23(수)."
+      "notes": "당첨자 발표는 무역위원회 홈페이지 공지 예정.",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "yp-smarttalk-2026",
@@ -95,7 +76,34 @@
       "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yangpyeong63&logNo=224507430445",
       "sourceLabel": "양평군 공식 블로그 공고",
       "announceDate": null,
-      "notes": "스마트 양평톡톡 친구 추가가 안 되어 있으면 당첨에서 제외될 수 있음. 경품은 12.21(월)부터 순차 발송."
+      "notes": "스마트 양평톡톡 친구 추가가 안 되어 있으면 당첨에서 제외될 수 있음. 경품은 12.21(월)부터 순차 발송.",
+      "category": "public",
+      "eventType": "survey"
+    },
+    {
+      "id": "icn-tour-sns-2026",
+      "title": "2026 인천관광공사 SNS 채널 만족도 조사 이벤트",
+      "organizer": "인천관광공사",
+      "prize": "메가MGC커피 핫 아메리카노",
+      "winners": 50,
+      "winnerNote": "50명 추첨",
+      "estimatedMinutes": 6,
+      "deadline": "2026-12-20T23:30:00+09:00",
+      "deadlineNote": "12.20(일) 23:30",
+      "loginRequired": false,
+      "loginNote": "로그인 없이 바로 응모 (네이버 폼)",
+      "targetBadge": "전국민",
+      "targetDetail": "누구나 (거주 지역 무관)",
+      "region": "인천",
+      "method": "네이버 폼 (총 11단계)",
+      "url": "https://form.naver.com/response/ATYFIGQHErI",
+      "urlLabel": "네이버 폼 설문 바로가기",
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=discoverincheon&logNo=224501435853",
+      "sourceLabel": "인천관광공사 공식 블로그",
+      "announceDate": "2026-12-23",
+      "notes": "인천관광공사 공식 인스타그램 채널 이벤트 · 비공개 계정은 당첨 제외될 수 있음. 발표 12.23(수).",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "gg-panel-2026",
@@ -118,7 +126,9 @@
       "sourceUrl": null,
       "sourceLabel": null,
       "announceDate": "2026-12-28",
-      "notes": "신규 패널 가입 후 이벤트 글에 댓글로 참여. 당첨자 발표 12.28(월)."
+      "notes": "신규 패널 가입 후 이벤트 글에 댓글로 참여. 당첨자 발표 12.28(월).",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "mogef-home-2026",
@@ -141,7 +151,9 @@
       "sourceUrl": null,
       "sourceLabel": null,
       "announceDate": "2026-12-24",
-      "notes": "이벤트 페이지에서 '설문조사 참여하기' 배너 클릭. 당첨자 발표 12.24(목)."
+      "notes": "이벤트 페이지에서 '설문조사 참여하기' 배너 클릭. 당첨자 발표 12.24(목).",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "pt-health-2027",
@@ -164,7 +176,9 @@
       "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=pt_story&logNo=224488342460",
       "sourceLabel": "평택시 공식 블로그 공고",
       "announceDate": null,
-      "notes": "송탄보건소 설문은 12.4 마감됨. 평택보건소 관할 주민 대상."
+      "notes": "송탄보건소 설문은 12.4 마감됨. 평택보건소 관할 주민 대상.",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "icn-sbsc-2026",
@@ -187,7 +201,9 @@
       "sourceUrl": null,
       "sourceLabel": null,
       "announceDate": "2026-12-23",
-      "notes": "인천신용보증재단 공식 블로그 공고. 인천광역시 누리집 '시민참여' 메뉴에서 설문 참여. 발표 12.23(수)."
+      "notes": "인천신용보증재단 공식 블로그 공고. 인천광역시 누리집 '시민참여' 메뉴에서 설문 참여. 발표 12.23(수).",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "krc-sns-2026",
@@ -210,7 +226,9 @@
       "sourceUrl": null,
       "sourceLabel": null,
       "announceDate": null,
-      "notes": "설문 전 한국농어촌공사 SNS 채널 팔로우 후 구글 폼 제출. 공고상 당첨 발표는 12.24(목) 표기(원문 연도 오기 '2027')."
+      "notes": "설문 전 한국농어촌공사 SNS 채널 팔로우 후 구글 폼 제출. 공고상 당첨 발표는 12.24(목) 표기(원문 연도 오기 '2027').",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "kihf-channel-2026",
@@ -233,7 +251,9 @@
       "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=kihfkorea&logNo=224520530924",
       "sourceLabel": "한국건강가정진흥원 공식 블로그 공고",
       "announceDate": null,
-      "notes": "약 3분 소요. 경품 발송용 이름·휴대전화번호 입력 및 개인정보 동의 항목 있음."
+      "notes": "약 3분 소요. 경품 발송용 이름·휴대전화번호 입력 및 개인정보 동의 항목 있음.",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "nl-koreanmemory-2026",
@@ -256,7 +276,9 @@
       "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=dibrary1004&logNo=224517162252",
       "sourceLabel": "국립중앙도서관 공식 블로그 공고",
       "announceDate": "2026-12-29",
-      "notes": "조사 기간 12.14~12.21. 당첨자 발표 12.29(화), 코리안메모리 플랫폼."
+      "notes": "조사 기간 12.14~12.21. 당첨자 발표 12.29(화), 코리안메모리 플랫폼.",
+      "category": "public",
+      "eventType": "survey"
     },
     {
       "id": "moe-okep-2026",
@@ -279,7 +301,109 @@
       "sourceUrl": null,
       "sourceLabel": null,
       "announceDate": "2026-12-29",
-      "notes": "공지 본문 하단의 설문 링크 클릭. 당첨자 발표 12.29(화)."
+      "notes": "공지 본문 하단의 설문 링크 클릭. 당첨자 발표 12.29(화).",
+      "category": "public",
+      "eventType": "survey"
+    },
+    {
+      "id": "keei-quiz-2026",
+      "category": "research",
+      "eventType": "prize",
+      "title": "2026 에너지경제연구원 연구성과 연말결산 구독자 퀴즈 이벤트",
+      "organizer": "에너지경제연구원",
+      "prize": "올리브영 모바일 상품권 5만원 (5명) · 커피 모바일 쿠폰 1만원 (20명)",
+      "winners": 25,
+      "winnerNote": "25명 추첨",
+      "estimatedMinutes": 3,
+      "deadline": "2026-12-21T23:59:59+09:00",
+      "deadlineNote": "12.21(월) 마감",
+      "loginRequired": true,
+      "loginNote": "네이버 로그인 필요 (유튜브 구독 화면 캡처 업로드)",
+      "targetBadge": "전국민",
+      "targetDetail": "누구나 (에너지경제연구원 유튜브 구독자)",
+      "region": "전국",
+      "method": "네이버 폼 (구독 캡처 + 퀴즈 + 설문)",
+      "url": "https://form.naver.com/response/AWDYJQWNMzP",
+      "urlLabel": "네이버 폼 퀴즈 이벤트 참여",
+      "sourceUrl": "https://www.keei.re.kr/board.es?mid=a10201010000&bid=0005&act=view&list_no=128774&nPage=1",
+      "sourceLabel": "에너지경제연구원 공지사항",
+      "announceDate": "2026-12-23",
+      "notes": "유튜브 채널 구독 후 구독 화면을 캡처해 업로드하고 퀴즈 정답·만족도 설문 제출. 당첨자 발표 12.23(수), 공식 유튜브·인스타그램 공지."
+    },
+    {
+      "id": "kisdi-itstat-2026",
+      "category": "research",
+      "eventType": "survey",
+      "title": "2026년 ICT 통계포털(ITSTAT) 이용자 만족도 조사",
+      "organizer": "정보통신정책연구원",
+      "prize": "커피 기프티콘",
+      "winners": 120,
+      "winnerNote": "120명 추첨",
+      "estimatedMinutes": 3,
+      "deadline": "2026-12-22T23:59:59+09:00",
+      "deadlineNote": "12.22(화) 마감",
+      "loginRequired": false,
+      "loginNote": "로그인 없이 누리집에서 바로 응답",
+      "targetBadge": "전국민",
+      "targetDetail": "ICT 통계포털 이용자 (누구나)",
+      "region": "전국",
+      "method": "ITSTAT 누리집 내 설문 (약 3분)",
+      "url": "https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html",
+      "urlLabel": "ITSTAT 설문 바로가기",
+      "sourceUrl": null,
+      "sourceLabel": null,
+      "announceDate": null,
+      "notes": "설문 응답 3분 이내 · 커피 기프티콘 120명 추첨. 당첨 안내는 12.28(월) 예정(정리 기준)."
+    },
+    {
+      "id": "yk-survey-2026",
+      "category": "corporate",
+      "eventType": "survey",
+      "title": "2026 유한킴벌리 연말 SNS 설문조사",
+      "organizer": "유한킴벌리",
+      "prize": "투썸플레이스 아메리카노 R",
+      "winners": 30,
+      "winnerNote": "30명 추첨",
+      "estimatedMinutes": 3,
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "deadlineNote": "12.31(목) 마감",
+      "loginRequired": false,
+      "loginNote": "로그인 없이 바로 응모 (구글 폼)",
+      "targetBadge": "전국민",
+      "targetDetail": "누구나 (인스타그램 ID 입력 필수)",
+      "region": "전국",
+      "method": "구글 폼 (약 3분)",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSec4TMk9Q4n9cRpkaThJ89NZDQf6uTswVGVUaMeesKJqqe91Q/viewform",
+      "urlLabel": "구글 폼 설문 바로가기",
+      "sourceUrl": "https://www.youtube.com/watch?v=sGBoMFG0ITg",
+      "sourceLabel": "유한킴벌리 공식 이벤트 영상",
+      "announceDate": null,
+      "notes": "참여 기간 2026.12.18~12.31 · 인스타그램 ID 오기재 시 추첨 제외. 당첨자는 인스타그램 DM으로 개별 안내."
+    },
+    {
+      "id": "kwdi-gsis-quiz-2026",
+      "category": "research",
+      "eventType": "prize",
+      "title": "성인지통계 2026년 12월 정기 퀴즈 이벤트",
+      "organizer": "한국여성정책연구원 성인지통계",
+      "prize": "모바일 문화상품권",
+      "winners": 30,
+      "winnerNote": "30명 추첨",
+      "estimatedMinutes": 2,
+      "deadline": "2026-12-31T23:59:59+09:00",
+      "deadlineNote": "12.31(목) 마감",
+      "loginRequired": false,
+      "loginNote": "로그인 없이 바로 응모 (이름·휴대전화·이메일 입력)",
+      "targetBadge": "전국민",
+      "targetDetail": "누구나 (성인지통계 퀴즈 참여자)",
+      "region": "전국",
+      "method": "성인지통계 누리집 퀴즈 (2문항)",
+      "url": "https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html",
+      "urlLabel": "성인지통계 퀴즈 참여하기",
+      "sourceUrl": null,
+      "sourceLabel": null,
+      "announceDate": "2027-01-14",
+      "notes": "2문항 퀴즈 정답 선택 후 이름·휴대전화·이메일 입력. 소식지 구독 동의는 선택 사항. 당첨자 발표 2027.1.14(목)."
     }
   ]
 }

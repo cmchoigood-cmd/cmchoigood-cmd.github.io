@@ -5,9 +5,16 @@
 
 - 라이브 URL: https://cmchoigood-cmd.github.io/events/
 - 구성 파일
-  - `index.html` — 화면 구조 + 스타일(인라인 CSS)
-  - `app.js` — 필터·검색·참여 완료(localStorage)·빠른 복사 도우미
+  - `index.html` — 화면 구조 + 스타일(인라인 CSS), 상단 반자동 응모 안내 배너·빠른 복사 도우미 포함
+  - `app.js` — 주최/형태/조건 필터·검색·참여 완료(localStorage)·빠른 복사 도우미
   - `events.json` — 이벤트 데이터 (매일 갱신하는 유일한 파일)
+
+## 화면 필터
+
+- **주최**: 전체 / 공공·지자체(`public`) / 기업·브랜드(`corporate`) / 대학·연구(`research`)
+- **형태**: 전체 / 설문(`survey`) / 경품·퀴즈(`prize`)
+- **조건**(다중 선택 가능): 로그인 불필요(`loginRequired: false`) / 오늘 마감 / 당첨 100명+(`winners >= 100`)
+- 위 세 묶음과 검색어는 모두 함께(AND) 적용됩니다.
 
 ## 매일 갱신 방법
 
@@ -28,9 +35,11 @@
 
 | 필드 | 설명 |
 | --- | --- |
-| `updatedAt` | 마지막 갱신 시각 (예: `2026-12-18T18:45:00+09:00`) — 헤더 배지에 표시 |
+| `updatedAt` | 마지막 갱신 시각 (예: `2026-12-18T18:48:00+09:00`) — 헤더 배지에 표시 |
 | `baseDate` | 기준일 `YYYY-MM-DD` |
 | `events[].id` | 고유 ID (참여 완료 localStorage 키로 사용, 바꾸지 말 것) |
+| `events[].category` | 주최 유형: `public` 공공·지자체 / `corporate` 기업·브랜드 / `research` 대학·연구 |
+| `events[].eventType` | 이벤트 형태: `survey` 설문 / `prize` 경품·퀴즈 |
 | `events[].title` | 이벤트 제목 |
 | `events[].organizer` | 주관 기관 |
 | `events[].prize` | 경품 요약 |
