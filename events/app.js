@@ -532,6 +532,9 @@
         state.profile[f.key] = input.value;
         persistProfile();
         flashSaved('저장됨 ✓');
+        if (f.key === 'comment') {
+          document.querySelectorAll('.preset-btn.is-active').forEach(function (b) { b.classList.remove('is-active'); });
+        }
         updateBookmarklet();
       });
     });
