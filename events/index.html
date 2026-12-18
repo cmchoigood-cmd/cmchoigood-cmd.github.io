@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>오늘의 설문·이벤트 모아 | 공공기관·지자체 알짜 경품 설문</title>
+  <meta name="description" content="공공기관·지자체가 여는 알짜 설문·경품 이벤트를 매일 모아 정리합니다. 로그인 불필요·오늘 마감·당첨 100명+ 필터와 내 정보 빠른 복사 도우미로 10초 만에 응모하세요.">
+  <meta property="og:title" content="오늘의 설문·이벤트 모아">
+  <meta property="og:description" content="공공기관·지자체 알짜 경품 설문을 한눈에. 로그인 불필요·오늘 마감·당첨 100명+ 필터 제공.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #15203b;
+      --muted: #5c6880;
+      --line: #e4e9f2;
+      --brand: #1d4ed8;
+      --brand-dark: #173ea8;
+      --brand-soft: #e8efff;
+      --sky: #0ea5e9;
+      --ok-bg: #e5f8ee;
+      --ok-ink: #047857;
+      --warn-bg: #fef3c7;
+      --warn-ink: #b45309;
+      --today-bg: #ffe4e6;
+      --today-ink: #be123c;
+      --dday-bg: #e0ecff;
+      --dday-ink: #1d4ed8;
+      --target-bg: #eef2f7;
+      --target-ink: #475569;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(21, 32, 59, .06);
+      --shadow-hover: 0 12px 28px rgba(21, 32, 59, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 100% -80px, rgba(14, 165, 233, .16), transparent 65%),
+        radial-gradient(700px 380px at -10% 0, rgba(29, 78, 216, .12), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    input, button { -webkit-tap-highlight-color: transparent; }
+    .page { width: min(1120px, 100%); margin: 0 auto; padding: 14px 14px 48px; }
+    @media (min-width: 720px) { .page { padding: 24px 24px 60px; } }
+
+    /* Header */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 22px 20px 20px;
+      color: #fff;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 48%, #0ea5e9 100%);
+      box-shadow: 0 14px 34px rgba(29, 78, 216, .24);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px; top: -70px;
+      width: 230px; height: 230px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+      pointer-events: none;
+    }
+    @media (min-width: 720px) { .hero { padding: 30px 32px 26px; } }
+    .hero-top { position: relative; display: flex; align-items: center; gap: 12px; z-index: 1; }
+    .brand-mark {
+      flex: none;
+      display: grid; place-items: center;
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .18);
+      font-size: 24px;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 { margin: 0; font-size: clamp(1.32rem, 4.6vw, 1.9rem); line-height: 1.25; letter-spacing: -.02em; }
+    .tagline { margin: 3px 0 0; font-size: .92rem; color: rgba(255, 255, 255, .88); }
+    .meta-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .meta-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .24);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+    .meta-badge.ghost { background: rgba(255, 255, 255, .09); font-weight: 500; }
+
+    /* Top notice banner */
+    .notice-banner {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px 44px 14px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fffaf0 0%, #fff4d6 100%);
+      border: 1px solid #f5d47c;
+      box-shadow: 0 4px 14px rgba(180, 120, 10, .08);
+      color: #4a3510;
+    }
+    .notice-banner[hidden] { display: none; }
+    .notice-icon {
+      flex: none;
+      display: grid; place-items: center;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: #ffe9a8;
+      font-size: 19px;
+    }
+    .notice-body { min-width: 0; font-size: .9rem; line-height: 1.6; }
+    .notice-body strong { display: block; font-size: .98rem; color: #8a5200; margin-bottom: 2px; letter-spacing: -.01em; }
+    .notice-body p { margin: 0; }
+    .notice-body b { color: #8a5200; }
+    .notice-close {
+      position: absolute;
+      top: 8px; right: 8px;
+      width: 32px; height: 32px;
+      display: grid; place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(138, 82, 0, .1);
+      color: #8a5200;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .notice-close:hover { background: rgba(138, 82, 0, .18); }
+    @media (min-width: 720px) { .notice-banner { margin-top: 18px; padding: 16px 48px 16px 18px; } .notice-body { font-size: .93rem; } }
+
+    /* Quick copy helper */
+    .quick-copy {
+      margin-top: 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .quick-copy summary {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .quick-copy summary::-webkit-details-marker { display: none; }
+    .quick-copy summary::after {
+      content: "▾";
+      margin-left: auto;
+      color: var(--muted);
+      font-size: .9rem;
+      transition: transform .18s ease;
+    }
+    .quick-copy[open] summary::after { transform: rotate(180deg); }
+    .qc-title { font-weight: 800; font-size: .98rem; letter-spacing: -.01em; }
+    .qc-hint { font-size: .8rem; color: var(--muted); }
+    .qc-body { padding: 0 16px 16px; border-top: 1px dashed var(--line); }
+    .qc-privacy {
+      margin: 12px 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f0f7ff;
+      color: #1e40af;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .qc-fields { display: grid; gap: 10px; }
+    @media (min-width: 860px) { .qc-fields { grid-template-columns: 1fr 1fr 1.6fr; align-items: end; } }
+    .qc-field label { display: block; margin-bottom: 4px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+    .qc-input-row { display: flex; gap: 6px; }
+    .qc-input-row input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid #cfd8e6;
+      background: #fbfcfe;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .qc-input-row input:focus { outline: 2px solid rgba(29, 78, 216, .35); border-color: var(--brand); background: #fff; }
+    .copy-btn {
+      flex: none;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid #bcd0ff;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 700;
+      font-size: .86rem;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #dbe7ff; }
+    .copy-btn.copied { background: var(--ok-bg); border-color: #a7e3c1; color: var(--ok-ink); }
+    .qc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+    .preset-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid #f0d38a;
+      background: #fff8e6;
+      color: #8a5200;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .preset-btn:hover { background: #fff1cc; }
+    .qc-saved { font-size: .78rem; color: var(--ok-ink); font-weight: 600; }
+
+    /* Controls */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 14px -6px 0;
+      padding: 10px 6px;
+      background: rgba(244, 246, 251, .9);
+      backdrop-filter: blur(10px);
+    }
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: .6; pointer-events: none; }
+    #search {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px 0 42px;
+      border-radius: 14px;
+      border: 1px solid #d5dceb;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(21, 32, 59, .04);
+      font-size: 1rem;
+      color: var(--ink);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    #search:focus { outline: 2px solid rgba(29, 78, 216, .3); border-color: var(--brand); }
+    .tabs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #d5dceb;
+      background: #fff;
+      color: #33415c;
+      font-size: .88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .tab:hover { border-color: #aebfe6; }
+    .tab.is-active { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, .25); }
+    .tab-count { font-size: .74rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: #eef2f9; color: #4a5875; }
+    .tab.is-active .tab-count { background: rgba(255, 255, 255, .22); color: #fff; }
+
+    .result-line { margin: 4px 4px 12px; font-size: .84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+    .result-line strong { color: var(--ink); }
+    .done-summary { font-weight: 600; color: var(--ok-ink); }
+
+    /* Cards */
+    .event-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 700px) { .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 1040px) { .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .card.is-done { border-color: #9fdcbc; background: linear-gradient(180deg, #f7fdf9 0%, #ffffff 60%); }
+    .card.is-expired { opacity: .62; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .badge-login.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-login.need { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-deadline.today { background: var(--today-bg); color: var(--today-ink); }
+    .badge-deadline.dday { background: var(--dday-bg); color: var(--dday-ink); }
+    .badge-deadline.expired { background: #eceff4; color: #64708a; }
+    .badge-target { background: var(--target-bg); color: var(--target-ink); }
+    .done-toggle {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: #53617c;
+      cursor: pointer;
+      user-select: none;
+    }
+    .done-toggle:hover { background: #f1f5fb; }
+    .done-toggle input { width: 18px; height: 18px; margin: 0; accent-color: #059669; cursor: pointer; }
+    .card.is-done .done-toggle { color: var(--ok-ink); }
+    .card-title { margin: 0; font-size: 1.06rem; line-height: 1.42; letter-spacing: -.02em; }
+    .organizer { margin: -4px 0 0; font-size: .84rem; font-weight: 700; color: #3a4a6b; }
+    .facts { margin: 0; display: grid; gap: 8px; padding: 12px 0 0; border-top: 1px dashed var(--line); }
+    .fact { display: grid; grid-template-columns: 84px 1fr; gap: 8px; align-items: start; font-size: .86rem; }
+    .fact dt { color: var(--muted); font-weight: 600; }
+    .fact dd { margin: 0; font-weight: 600; color: #22304e; min-width: 0; }
+    .prize-line { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+    .winner-pill { display: inline-flex; padding: 2px 8px; border-radius: 999px; background: #eef3ff; color: var(--brand-dark); font-size: .76rem; font-weight: 800; white-space: nowrap; }
+    .fact-sub { display: block; margin-top: 2px; font-size: .78rem; font-weight: 500; color: var(--muted); }
+    .card-note { margin: 0; padding: 9px 11px; border-radius: 10px; background: #f6f8fc; color: #4e5c76; font-size: .79rem; line-height: 1.5; }
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: auto; padding-top: 4px; }
+    .apply-btn {
+      flex: 1 1 auto;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      font-size: .94rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, .24);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .apply-btn:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(29, 78, 216, .3); }
+    .apply-btn:active { transform: translateY(0); }
+    .source-link { font-size: .8rem; font-weight: 700; color: #46608f; text-decoration: underline; text-underline-offset: 3px; padding: 8px 2px; }
+    .source-link:hover { color: var(--brand-dark); }
+    .done-stamp {
+      display: none;
+      position: absolute;
+      right: 14px;
+      bottom: 64px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #d9f5e6;
+      color: #047857;
+      font-size: .72rem;
+      font-weight: 800;
+      border: 1px solid #a7e3c1;
+    }
+    .card.is-done .done-stamp { display: inline-flex; }
+
+    .empty-state {
+      margin: 24px 0;
+      padding: 34px 18px;
+      text-align: center;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px dashed #cfd8e6;
+      color: var(--muted);
+    }
+    .empty-state strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 1rem; }
+    .empty-emoji { display: block; font-size: 30px; margin-bottom: 8px; }
+
+    footer.site-footer { margin-top: 34px; padding: 18px 4px 0; border-top: 1px solid var(--line); color: #6a768e; font-size: .78rem; line-height: 1.7; }
+    footer.site-footer strong { color: #3e4b66; }
+    footer.site-footer ul { margin: 6px 0 0; padding-left: 18px; }
+    .footer-brand { font-weight: 800; color: #33415c; font-size: .86rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand-mark" aria-hidden="true">📋</span>
+        <div>
+          <h1>오늘의 설문·이벤트 모아</h1>
+          <p class="tagline">공공기관·지자체 알짜 경품 설문</p>
+        </div>
+      </div>
+      <div class="meta-row">
+        <span class="meta-badge" id="updated-badge">기준일 확인 중…</span>
+        <span class="meta-badge ghost" id="event-count-badge">이벤트 불러오는 중…</span>
+      </div>
+    </header>
+
+    <section class="notice-banner" id="guide-banner" aria-label="반자동 빠른 응모 안내">
+      <div class="notice-icon" aria-hidden="true">💡</div>
+      <div class="notice-body">
+        <strong>반자동 빠른 응모 안내</strong>
+        <p>이 페이지는 매일 공공기관·지자체 알짜 설문과 경품 이벤트를 자동으로 모아 업데이트합니다. 아래 <b>'내 정보 빠른 복사 도우미'</b>에 이름·연락처·소감을 한 번만 저장해 두면(내 브라우저에만 저장, 외부 전송 X), 설문 링크로 이동해 버튼 한 번으로 복사·붙여넣기하며 10초 만에 빠르게 응모할 수 있어요!</p>
+      </div>
+      <button type="button" class="notice-close" id="guide-close" aria-label="안내 닫기" title="안내 닫기">✕</button>
+    </section>
+
+    <details class="quick-copy" id="quick-copy">
+      <summary>
+        <span class="qc-title">📋 내 정보 빠른 복사 도우미</span>
+        <span class="qc-hint">한 번 저장하고 설문에서 버튼 한 번으로 붙여넣기</span>
+      </summary>
+      <div class="qc-body">
+        <p class="qc-privacy">🔒 입력한 정보는 내 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>
+        <div class="qc-fields">
+          <div class="qc-field">
+            <label for="qc-name">이름</label>
+            <div class="qc-input-row">
+              <input id="qc-name" type="text" autocomplete="name" placeholder="이름 입력" aria-label="이름">
+              <button type="button" class="copy-btn" data-copy-target="qc-name" aria-label="이름 복사">복사</button>
+            </div>
+          </div>
+          <div class="qc-field">
+            <label for="qc-phone">연락처</label>
+            <div class="qc-input-row">
+              <input id="qc-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-label="연락처">
+              <button type="button" class="copy-btn" data-copy-target="qc-phone" aria-label="연락처 복사">복사</button>
+            </div>
+          </div>
+          <div class="qc-field">
+            <label for="qc-comment">자주 쓰는 한줄 소감</label>
+            <div class="qc-input-row">
+              <input id="qc-comment" type="text" placeholder="예: 유익한 설문 감사합니다." aria-label="자주 쓰는 한줄 소감">
+              <button type="button" class="copy-btn" data-copy-target="qc-comment" aria-label="소감 복사">복사</button>
+            </div>
+          </div>
+        </div>
+        <div class="qc-actions">
+          <button type="button" class="preset-btn" id="qc-preset">✨ 소감 예시 넣기</button>
+          <span class="qc-saved" id="qc-saved" aria-live="polite"></span>
+        </div>
+      </div>
+    </details>
+
+    <section class="controls" aria-label="이벤트 필터와 검색">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search" type="search" enterkeyhint="search" placeholder="기관명·제목·경품 검색 (예: 인천, 네이버페이, 양평)" aria-label="기관명, 제목, 경품 키워드 검색">
+      </div>
+      <div class="tabs" role="tablist" aria-label="이벤트 필터">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">전체 <span class="tab-count" id="count-all">-</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="nologin">로그인 불필요 <span class="tab-count" id="count-nologin">-</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="today">오늘 마감 <span class="tab-count" id="count-today">-</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="winners100">당첨 100명+ <span class="tab-count" id="count-winners100">-</span></button>
+      </div>
+    </section>
+
+    <p class="result-line" id="result-line" aria-live="polite"></p>
+    <main id="event-list" class="event-grid" aria-label="설문·이벤트 목록"></main>
+    <div id="empty-state" class="empty-state" hidden>
+      <span class="empty-emoji" aria-hidden="true">🔎</span>
+      <strong>조건에 맞는 이벤트가 없어요</strong>
+      <span>다른 키워드로 검색하거나 다른 필터를 눌러 보세요.</span>
+    </div>
+    <noscript>
+      <div class="empty-state">
+        <strong>JavaScript를 켜야 이벤트 목록이 보여요.</strong>
+        <span>브라우저 설정에서 JavaScript를 허용한 뒤 새로고침해 주세요.</span>
+      </div>
+    </noscript>
+
+    <footer class="site-footer">
+      <div class="footer-brand">오늘의 설문·이벤트 모아</div>
+      <p>공공기관·지자체가 공개한 설문·경품 이벤트 공고를 정리해 안내합니다. 이 페이지는 응모를 대신하지 않으며, 경품·기간·당첨 인원·참여 조건은 주최 기관 사정에 따라 달라질 수 있습니다. 응모 전 각 공식 페이지에서 최종 내용을 확인해 주세요.</p>
+      <ul>
+        <li>참여 완료 체크와 빠른 복사 도우미의 입력값은 이 브라우저(localStorage)에만 저장되며 어디로도 전송되지 않습니다.</li>
+        <li>개인정보(이름·연락처 등)는 각 기관의 공식 응모 폼에만 입력해 주세요.</li>
+        <li>마감이 지난 이벤트는 이 페이지에서 자동으로 목록에서 제외됩니다.</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
