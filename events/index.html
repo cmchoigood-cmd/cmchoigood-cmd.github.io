@@ -252,13 +252,14 @@
     #search:focus { outline: 2px solid rgba(29, 78, 216, .3); border-color: var(--brand); background: #fff; }
     .filter-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       margin-top: 8px;
     }
     .filter-label {
       flex: none;
       width: 34px;
+      padding-top: 9px;
       font-size: .72rem;
       font-weight: 800;
       color: var(--muted);
@@ -266,16 +267,13 @@
     }
     .chips {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
       min-width: 0;
       flex: 1;
-      overflow-x: auto;
       padding: 2px 2px 3px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
     }
-    .chips::-webkit-scrollbar { display: none; }
     .chip {
       flex: none;
       display: inline-flex;
@@ -566,6 +564,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=20261218a" defer></script>
+  <script src="app.js?v=20261218b" defer></script>
 </body>
 </html>
