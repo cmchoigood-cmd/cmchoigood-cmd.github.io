@@ -127,6 +127,24 @@
     .notice-body strong { display: block; font-size: .98rem; color: #8a5200; margin-bottom: 2px; letter-spacing: -.01em; }
     .notice-body p { margin: 0; }
     .notice-body b { color: #8a5200; }
+    .notice-line { display: flex; align-items: flex-start; gap: 7px; }
+    .notice-line + .notice-line { margin-top: 4px; }
+    .notice-tag {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 2px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: .7rem;
+      font-weight: 800;
+      line-height: 1.55;
+      letter-spacing: -.01em;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .notice-tag.auto { background: #1d4ed8; }
+    .notice-tag.semi { background: #047857; }
     .notice-close {
       position: absolute;
       top: 8px; right: 8px;
@@ -183,7 +201,10 @@
       font-weight: 600;
     }
     .qc-fields { display: grid; gap: 10px; }
-    @media (min-width: 860px) { .qc-fields { grid-template-columns: 1fr 1fr 1.6fr; align-items: end; } }
+    @media (min-width: 860px) {
+      .qc-fields { grid-template-columns: 1fr 1fr 1fr; align-items: end; }
+      .qc-field.qc-wide { grid-column: 1 / -1; }
+    }
     .qc-field label { display: block; margin-bottom: 4px; font-size: .8rem; font-weight: 700; color: var(--muted); }
     .qc-input-row { display: flex; gap: 6px; }
     .qc-input-row input {
@@ -213,18 +234,67 @@
     .copy-btn:hover { background: #dbe7ff; }
     .copy-btn.copied { background: var(--ok-bg); border-color: #a7e3c1; color: var(--ok-ink); }
     .qc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+    .qc-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+    .qc-presets-label { flex: 1 0 100%; font-size: .78rem; font-weight: 700; color: var(--muted); }
     .preset-btn {
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 999px;
+      max-width: 100%;
+      padding: 7px 12px;
+      border-radius: 12px;
       border: 1px solid #f0d38a;
       background: #fff8e6;
       color: #8a5200;
       font-size: .82rem;
       font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+      white-space: normal;
+      word-break: keep-all;
     }
     .preset-btn:hover { background: #fff1cc; }
+    .preset-btn.is-active { background: #ffe9a8; border-color: #d9a53b; box-shadow: 0 0 0 2px rgba(217, 165, 59, .18); }
     .qc-saved { font-size: .78rem; color: var(--ok-ink); font-weight: 600; }
+
+    /* PC bookmarklet generator */
+    .bm-block { margin-top: 14px; border: 1px solid #dbe3f0; border-radius: 12px; background: #f8faff; }
+    .bm-block summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 13px;
+      cursor: pointer;
+      user-select: none;
+      font-size: .88rem;
+      font-weight: 800;
+      color: #24406f;
+      letter-spacing: -.01em;
+    }
+    .bm-block summary::-webkit-details-marker { display: none; }
+    .bm-block summary::after { content: "▾"; margin-left: auto; color: var(--muted); font-size: .85rem; transition: transform .18s ease; }
+    .bm-block[open] summary::after { transform: rotate(180deg); }
+    .bm-body { padding: 0 13px 13px; border-top: 1px dashed #dbe3f0; }
+    .bm-guide { margin: 11px 0 9px; font-size: .82rem; color: #44557a; line-height: 1.55; }
+    .bm-status { margin-bottom: 8px; padding: 8px 10px; border-radius: 9px; background: #fff; border: 1px solid #e1e8f4; font-size: .8rem; font-weight: 600; color: #44557a; line-height: 1.5; }
+    .bm-status.is-ready { background: var(--ok-bg); border-color: #a7e3c1; color: var(--ok-ink); }
+    .bm-status.is-warn { background: var(--warn-bg); border-color: #f5d47c; color: var(--warn-ink); }
+    .bm-code {
+      display: block;
+      width: 100%;
+      min-height: 74px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid #cfd8e6;
+      background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .72rem;
+      line-height: 1.45;
+      color: #33415c;
+      word-break: break-all;
+      resize: vertical;
+    }
+    .bm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+    .bm-howto { margin: 10px 0 0; padding-left: 18px; font-size: .78rem; color: #56657f; line-height: 1.65; }
+    .bm-howto b { color: #33415c; }
 
     /* Controls */
     .controls {
@@ -355,6 +425,7 @@
     }
     .badge-login.ok { background: var(--ok-bg); color: var(--ok-ink); }
     .badge-login.need { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-ease.semi { background: #d1fae5; color: #065f46; }
     .badge-deadline.today { background: var(--today-bg); color: var(--today-ink); }
     .badge-deadline.dday { background: var(--dday-bg); color: var(--dday-ink); }
     .badge-deadline.expired { background: #eceff4; color: #64708a; }
@@ -460,11 +531,12 @@
       </div>
     </header>
 
-    <section class="notice-banner" id="guide-banner" aria-label="반자동 빠른 응모 안내">
+    <section class="notice-banner" id="guide-banner" aria-label="자동 수집 · 반자동 응모 안내">
       <div class="notice-icon" aria-hidden="true">💡</div>
       <div class="notice-body">
-        <strong>반자동 빠른 응모 안내</strong>
-        <p>이 페이지는 매일 공공기관·지자체 알짜 설문과 경품 이벤트를 자동으로 모아 업데이트합니다. 아래 <b>'내 정보 빠른 복사 도우미'</b>에 이름·연락처·소감을 한 번만 저장해 두면(내 브라우저에만 저장, 외부 전송 X), 설문 링크로 이동해 버튼 한 번으로 복사·붙여넣기하며 10초 만에 빠르게 응모할 수 있어요!</p>
+        <strong>자동 수집 · 반자동 응모 안내</strong>
+        <p class="notice-line"><span class="notice-tag auto">자동</span><span>매일 오전 10시, 공공·기업·연구 설문·이벤트 목록을 자동으로 모아 올리고 마감된 항목을 정리합니다.</span></p>
+        <p class="notice-line"><span class="notice-tag semi">반자동</span><span>아래 <b>'내 정보 빠른 복사 도우미'</b> 또는 PC 북마클릿으로 이름·연락처·소감을 1클릭 복사·자동채움해 10초 만에 응모하세요. (입력값은 내 브라우저에만 저장, 외부 전송 X)</span></p>
       </div>
       <button type="button" class="notice-close" id="guide-close" aria-label="안내 닫기" title="안내 닫기">✕</button>
     </section>
@@ -492,6 +564,13 @@
             </div>
           </div>
           <div class="qc-field">
+            <label for="qc-region">거주지</label>
+            <div class="qc-input-row">
+              <input id="qc-region" type="text" autocomplete="address-level2" placeholder="거주지 (예: 인천 남동구 만수1동)" aria-label="거주지">
+              <button type="button" class="copy-btn" data-copy-target="qc-region" aria-label="거주지 복사">복사</button>
+            </div>
+          </div>
+          <div class="qc-field qc-wide">
             <label for="qc-comment">자주 쓰는 한줄 소감</label>
             <div class="qc-input-row">
               <input id="qc-comment" type="text" placeholder="예: 유익한 설문 감사합니다." aria-label="자주 쓰는 한줄 소감">
@@ -499,10 +578,33 @@
             </div>
           </div>
         </div>
+        <div class="qc-presets" role="group" aria-label="한줄 소감 프리셋">
+          <span class="qc-presets-label">✨ 한줄 소감 프리셋 — 누르면 소감 칸에 바로 들어가요</span>
+          <button type="button" class="preset-btn" data-preset="앞으로도 좋은 정책 부탁드립니다.">앞으로도 좋은 정책 부탁드립니다.</button>
+          <button type="button" class="preset-btn" data-preset="주민 의견이 반영되는 설문 감사합니다.">주민 의견이 반영되는 설문 감사합니다.</button>
+          <button type="button" class="preset-btn" data-preset="유익한 소식 감사합니다. 지역 발전을 응원합니다.">유익한 소식 감사합니다. 지역 발전을 응원합니다.</button>
+          <button type="button" class="preset-btn" data-preset="계절별 나들이·생활 정보 콘텐츠도 자주 소개해 주시면 좋겠습니다.">계절별 나들이·생활 정보 콘텐츠도 자주 소개해 주시면 좋겠습니다.</button>
+        </div>
         <div class="qc-actions">
-          <button type="button" class="preset-btn" id="qc-preset">✨ 소감 예시 넣기</button>
           <span class="qc-saved" id="qc-saved" aria-live="polite"></span>
         </div>
+        <details class="bm-block" id="bm-block">
+          <summary>💻 PC 브라우저 원클릭 자동채움 (선택)</summary>
+          <div class="bm-body">
+            <p class="bm-guide">PC 크롬 북마크에 URL로 저장해 두면 네이버폼·구글폼에서 클릭 한 번으로 자동 채워집니다. 모바일에서는 위 복사 버튼을 쓰세요.</p>
+            <div class="bm-status" id="bm-status" aria-live="polite">이름·연락처·소감을 입력하면 북마클릿이 만들어집니다.</div>
+            <textarea id="bm-code" class="bm-code" readonly rows="3" aria-label="북마클릿 코드" placeholder="위 이름·연락처·소감을 입력하면 여기에 북마클릿 코드가 생성됩니다."></textarea>
+            <div class="bm-actions">
+              <button type="button" class="copy-btn" id="bm-copy-btn">북마클릿 코드 복사</button>
+              <span class="qc-saved" id="bm-saved" aria-live="polite"></span>
+            </div>
+            <ol class="bm-howto">
+              <li>크롬에서 북마크 관리(<b>Ctrl+Shift+O</b>)를 열고 <b>새 북마크 추가</b>를 누릅니다.</li>
+              <li>이름에 <b>설문 자동채움</b>, URL 칸에 복사한 코드를 그대로 붙여넣고 저장합니다.</li>
+              <li>설문 페이지에서 북마크를 누르면 이름·연락처·거주지·소감 빈 칸이 자동으로 채워집니다. 제출 버튼은 직접 눌러 주세요.</li>
+            </ol>
+          </div>
+        </details>
       </div>
     </details>
 
@@ -531,7 +633,7 @@
       <div class="filter-row" role="group" aria-label="빠른 조건 필터">
         <span class="filter-label" aria-hidden="true">조건</span>
         <div class="chips" id="filter-quick">
-          <button type="button" class="chip chip-toggle" data-quick="nologin" aria-pressed="false">로그인 불필요 <span class="chip-count" id="count-quick-nologin">-</span></button>
+          <button type="button" class="chip chip-toggle" data-quick="nologin" aria-pressed="false" title="로그인 없이 바로 응모할 수 있는 반자동 추천 이벤트만 보기">⚡ 반자동 추천 (로그인 불필요) <span class="chip-count" id="count-quick-nologin">-</span></button>
           <button type="button" class="chip chip-toggle" data-quick="today" aria-pressed="false">오늘 마감 <span class="chip-count" id="count-quick-today">-</span></button>
           <button type="button" class="chip chip-toggle" data-quick="winners100" aria-pressed="false">당첨 100명+ <span class="chip-count" id="count-quick-winners100">-</span></button>
           <button type="button" class="chip-reset" id="filter-reset" hidden>초기화</button>
@@ -564,6 +666,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=20261218b" defer></script>
+  <script src="app.js?v=20261218c" defer></script>
 </body>
 </html>

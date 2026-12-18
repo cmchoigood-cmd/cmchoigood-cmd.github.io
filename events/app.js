@@ -10,7 +10,6 @@
     profile: 'eventMoa.profile.v1',
     guideClosed: 'eventMoa.guideClosed.v1'
   };
-  var PRESET_COMMENT = '유익한 설문 감사합니다. 앞으로도 좋은 정책 부탁드립니다.';
   var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
   var CATEGORY_LABELS = {
     public: '공공·지자체',
@@ -31,7 +30,7 @@
     quick: { nologin: false, today: false, winners100: false },
     query: '',
     done: {},
-    profile: { name: '', phone: '', comment: '' }
+    profile: { name: '', phone: '', region: '', comment: '' }
   };
 
   /* ---------- storage helpers ---------- */
@@ -162,10 +161,18 @@
     typeBadge.title = '이벤트 형태 · ' + EVENT_TYPE_LABELS[typeKey] + (catLabel(ev) ? ' / 주최 ' + catLabel(ev) : '');
     badges.appendChild(typeBadge);
 
-    var loginBadge = el('span', 'badge badge-login ' + (ev.loginRequired ? 'need' : 'ok'),
-      ev.loginRequired ? '로그인 필요' : '로그인 불필요');
-    loginBadge.title = ev.loginNote || (ev.loginRequired ? '로그인이 필요합니다.' : '로그인 없이 참여할 수 있습니다.');
-    badges.appendChild(loginBadge);
+    if (ev.loginRequired) {
+      var loginNeedBadge = el('span', 'badge badge-login need', '🔐 로그인 필요');
+      loginNeedBadge.title = ev.loginNote || '로그인이 필요합니다.';
+      badges.appendChild(loginNeedBadge);
+    } else {
+      var semiBadge = el('span', 'badge badge-ease semi', '⚡ 반자동 추천');
+      semiBadge.title = '로그인 없이 바로 응모 + 빠른 복사 도우미·PC 북마클릿으로 10초 자동채움';
+      badges.appendChild(semiBadge);
+      var loginFreeBadge = el('span', 'badge badge-login ok', '로그인 불필요');
+      loginFreeBadge.title = ev.loginNote || '로그인 없이 참여할 수 있습니다.';
+      badges.appendChild(loginFreeBadge);
+    }
 
     var dBadge = el('span', 'badge badge-deadline ' + info.cls, info.text);
     dBadge.title = ev.deadlineNote ? ('마감 ' + ev.deadlineNote) : info.text;
@@ -424,10 +431,95 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------- PC bookmarklet generator ---------- */
+  function bookmarkletMissing() {
+    var missing = [];
+    if (!(state.profile.name || '').trim()) missing.push('이름');
+    if (!(state.profile.phone || '').trim()) missing.push('연락처');
+    if (!(state.profile.comment || '').trim()) missing.push('한줄 소감');
+    return missing;
+  }
+
+  function buildBookmarklet(profile) {
+    var data = {
+      name: (profile.name || '').trim(),
+      phone: (profile.phone || '').trim(),
+      region: (profile.region || '').trim(),
+      comment: (profile.comment || '').trim()
+    };
+    // 값은 JSON 문자열로만 삽입해 코드 주입을 막습니다.
+    var json = JSON.stringify(data)
+      .replace(/</g, '\\u003c')
+      .replace(/\u2028/g, '\\u2028')
+      .replace(/\u2029/g, '\\u2029');
+
+    var src = '(function(){' +
+      'try{' +
+      'var d=' + json + ';' +
+      'var R=[[' + '"name",/name|성명|이름/i],' +
+      '["phone",/tel|phone|연락처|휴대폰|휴대전화|mobile/i],' +
+      '["region",/주소|거주|지역|address|region/i],' +
+      '["comment",/소감|의견|기타|memo|comment|한마디|건의|바라는/i]];' +
+      'function txt(el){' +
+      'var t="";' +
+      'if(el.labels&&el.labels.length){for(var i=0;i<el.labels.length;i++)t+=" "+(el.labels[i].textContent||"");}' +
+      'if(el.getAttribute){var ab=el.getAttribute("aria-label");if(ab)t+=" "+ab;var al=el.getAttribute("aria-labelledby");if(al){al.split(/\\s+/).forEach(function(id){var n=document.getElementById(id);if(n)t+=" "+(n.textContent||"");});}}' +
+      'if(!t&&el.id){var l=document.querySelector(\'label[for="\'+el.id+\'"]\');if(l)t+=" "+(l.textContent||"");}' +
+      'if(!t&&el.closest){var w=el.closest("label");if(w)t+=" "+(w.textContent||"");}' +
+      'return t;}' +
+      'var n=0;' +
+      '[].slice.call(document.querySelectorAll("input,textarea")).forEach(function(el){' +
+      'var ty=(el.type||"").toLowerCase();' +
+      'if(ty==="hidden"||ty==="checkbox"||ty==="radio"||ty==="file"||ty==="submit"||ty==="button"||el.disabled||el.readOnly)return;' +
+      'if((el.value||"").trim())return;' +
+      'var s=((el.name||"")+" "+(el.id||"")+" "+(el.placeholder||"")+" "+txt(el)).toLowerCase();' +
+      'var k="";' +
+      'for(var i=0;i<R.length;i++){if(R[i][1].test(s)){k=R[i][0];break;}}' +
+      'if(!k||!d[k])return;' +
+      'var proto=el.tagName==="TEXTAREA"?window.HTMLTextAreaElement.prototype:window.HTMLInputElement.prototype;' +
+      'var desc=Object.getOwnPropertyDescriptor(proto,"value");' +
+      'if(desc&&desc.set){desc.set.call(el,d[k]);}else{el.value=d[k];}' +
+      'el.dispatchEvent(new Event("input",{bubbles:true}));' +
+      'el.dispatchEvent(new Event("change",{bubbles:true}));' +
+      'n++;' +
+      '});' +
+      'alert(n?"설문 자동채움: "+n+"개 칸을 채웠어요. 내용을 확인하고 제출해 주세요.":"입력할 빈 칸을 찾지 못했어요. (이미 입력됐거나 필드 이름이 달라요)");' +
+      '}catch(e){alert("자동채움 오류: "+e.message);}' +
+      '})();';
+    return 'javascript:' + encodeURIComponent(src);
+  }
+
+  function updateBookmarklet() {
+    var status = document.getElementById('bm-status');
+    var codeBox = document.getElementById('bm-code');
+    if (!status || !codeBox) return false;
+    var missing = bookmarkletMissing();
+    if (missing.length) {
+      codeBox.value = '';
+      status.textContent = '북마클릿을 만들려면 ' + missing.join('·') + '을(를) 먼저 입력해 주세요.';
+      status.className = 'bm-status is-warn';
+      return false;
+    }
+    codeBox.value = buildBookmarklet(state.profile);
+    status.textContent = '✅ 북마클릿 준비 완료 — 아래 코드를 복사해 PC 크롬 북마크의 URL 칸에 붙여넣으세요.';
+    status.className = 'bm-status is-ready';
+    return true;
+  }
+
+  var bmSavedTimer = null;
+  function flashBmSaved(text) {
+    var node = document.getElementById('bm-saved');
+    if (!node) return;
+    node.textContent = text;
+    if (bmSavedTimer) clearTimeout(bmSavedTimer);
+    bmSavedTimer = setTimeout(function () { node.textContent = ''; }, 2400);
+  }
+
   function initQuickCopy() {
     var fields = [
       { id: 'qc-name', key: 'name' },
       { id: 'qc-phone', key: 'phone' },
+      { id: 'qc-region', key: 'region' },
       { id: 'qc-comment', key: 'comment' }
     ];
 
@@ -439,10 +531,11 @@
         state.profile[f.key] = input.value;
         persistProfile();
         flashSaved('저장됨 ✓');
+        updateBookmarklet();
       });
     });
 
-    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    document.querySelectorAll('.copy-btn[data-copy-target]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var targetId = btn.getAttribute('data-copy-target');
         var input = document.getElementById(targetId);
@@ -465,14 +558,49 @@
       });
     });
 
-    document.getElementById('qc-preset').addEventListener('click', function () {
-      var input = document.getElementById('qc-comment');
-      input.value = PRESET_COMMENT;
-      state.profile.comment = PRESET_COMMENT;
-      persistProfile();
-      input.focus();
-      flashSaved('소감 예시를 넣었어요 ✓');
+    // 한줄 소감 프리셋 칩 — 1클릭으로 소감 칸 채우기
+    var presetBtns = document.querySelectorAll('.preset-btn[data-preset]');
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-preset') || '';
+        var input = document.getElementById('qc-comment');
+        input.value = text;
+        state.profile.comment = text;
+        persistProfile();
+        presetBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        flashSaved('소감 프리셋을 넣었어요 ✓');
+        updateBookmarklet();
+      });
     });
+
+    // PC 북마클릿 코드 복사
+    var bmCopyBtn = document.getElementById('bm-copy-btn');
+    if (bmCopyBtn) {
+      bmCopyBtn.addEventListener('click', function () {
+        var ready = updateBookmarklet();
+        if (!ready) {
+          var missing = bookmarkletMissing();
+          flashBmSaved(missing.join('·') + '을(를) 입력하면 만들어져요');
+          var firstId = missing[0] === '이름' ? 'qc-name' : (missing[0] === '연락처' ? 'qc-phone' : 'qc-comment');
+          var firstInput = document.getElementById(firstId);
+          if (firstInput) firstInput.focus();
+          return;
+        }
+        var code = document.getElementById('bm-code').value;
+        copyText(code).then(function () {
+          var old = bmCopyBtn.textContent;
+          bmCopyBtn.textContent = '복사됨 ✓';
+          bmCopyBtn.classList.add('copied');
+          flashBmSaved('북마클릿 코드를 복사했어요 — 크롬 북마크 URL에 붙여넣기');
+          setTimeout(function () {
+            bmCopyBtn.textContent = old;
+            bmCopyBtn.classList.remove('copied');
+          }, 1600);
+        });
+      });
+    }
+
+    updateBookmarklet();
   }
 
   /* ---------- guide banner ---------- */
@@ -538,9 +666,10 @@
 
   function init() {
     state.done = readJSON(STORAGE_KEYS.done, {});
-    state.profile = readJSON(STORAGE_KEYS.profile, { name: '', phone: '', comment: '' });
+    state.profile = readJSON(STORAGE_KEYS.profile, { name: '', phone: '', region: '', comment: '' });
     state.profile.name = state.profile.name || '';
     state.profile.phone = state.profile.phone || '';
+    state.profile.region = state.profile.region || '';
     state.profile.comment = state.profile.comment || '';
 
     initGuideBanner();
