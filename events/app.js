@@ -547,7 +547,7 @@
     initQuickCopy();
     initControls();
 
-    fetch('./events.json', { cache: 'no-cache' })
+    fetch('./events.json?ts=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
