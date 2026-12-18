@@ -200,6 +200,35 @@
       font-size: .82rem;
       font-weight: 600;
     }
+    .qc-tip {
+      margin: 0 0 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #fffbf0;
+      border: 1px solid #f3dc9a;
+      color: #4a3a17;
+      font-size: .84rem;
+      line-height: 1.6;
+    }
+    .qc-tip-title { margin: 0 0 6px; font-size: .88rem; font-weight: 800; color: #8a5200; letter-spacing: -.01em; }
+    .qc-tip-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+    .qc-tip-list li { display: flex; align-items: flex-start; gap: 7px; }
+    .qc-tip-tag {
+      flex: none;
+      min-width: 54px;
+      margin-top: 1px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #ffe9a8;
+      color: #7a4700;
+      font-size: .73rem;
+      font-weight: 800;
+      line-height: 1.55;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .qc-tip-list li b { color: #7a4700; }
+    .qc-tip-sub { color: #8a5200; font-weight: 600; }
     .qc-fields { display: grid; gap: 10px; }
     @media (min-width: 860px) {
       .qc-fields { grid-template-columns: 1fr 1fr 1fr; align-items: end; }
@@ -548,6 +577,13 @@
       </summary>
       <div class="qc-body">
         <p class="qc-privacy">🔒 입력한 정보는 내 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>
+        <div class="qc-tip" role="note" aria-label="처음 오신 분용 10초 사용법">
+          <p class="qc-tip-title">📱 처음 오신 분용 10초 사용법</p>
+          <ul class="qc-tip-list">
+            <li><span class="qc-tip-tag">모바일</span><span>1) 아래 4개 <b>[복사]</b> 버튼을 차례로 누르기 → 2) 설문지 열기 → 3) 키보드 위 클립보드(📋)에서 하나씩 톡톡 붙여넣기 <span class="qc-tip-sub">(길게 눌러 고정해 두면 더 편해요!)</span></span></li>
+            <li><span class="qc-tip-tag">PC 크롬</span><span>아래 <b>PC 브라우저 원클릭 자동채움</b> 북마클릿을 북마크에 저장해 두면 클릭 한 번에 입력돼요.</span></li>
+          </ul>
+        </div>
         <div class="qc-fields">
           <div class="qc-field">
             <label for="qc-name">이름</label>
