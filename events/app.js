@@ -8,7 +8,8 @@
   var STORAGE_KEYS = {
     done: 'eventMoa.done.v1',
     profile: 'eventMoa.profile.v1',
-    guideClosed: 'eventMoa.guideClosed.v1'
+    guideClosed: 'eventMoa.guideClosed.v1',
+    hideDone: 'eventMoa.hideDone.v1'
   };
   var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
   var CATEGORY_LABELS = {
@@ -27,6 +28,8 @@
     baseDate: '',
     eventType: 'all',
     quick: { nologin: false, today: false, winners100: false },
+    region: 'all',
+    hideDone: false,
     query: '',
     done: {},
     profile: { name: '', phone: '', region: '', comment: '' }
@@ -113,7 +116,19 @@
   }
   function matchesQuery(ev, query) {
     if (!query) return true;
-    var haystack = normalize([ev.organizer, ev.title, ev.prize, ev.targetBadge].join(' '));
+    var haystack = normalize([
+      ev.organizer,
+      ev.title,
+      ev.prize,
+      ev.targetBadge,
+      ev.targetDetail,
+      ev.region,
+      catLabel(ev),
+      EVENT_TYPE_LABELS[ev.eventType],
+      ev.method,
+      ev.loginNote,
+      ev.notes
+    ].join(' '));
     var terms = query.split(' ').filter(Boolean);
     return terms.every(function (term) { return haystack.indexOf(term) !== -1; });
   }
@@ -131,8 +146,17 @@
     }
     return true;
   }
+  function matchesRegion(ev) {
+    if (state.region === 'all') return true;
+    if (state.region === 'nationwide') return ev.region === '전국';
+    return ev.region === '전국' || ev.region === state.region;
+  }
+  function matchesVisibility(ev) {
+    return matchesRegion(ev) && !(state.hideDone && state.done[ev.id]);
+  }
   function matchesAll(ev, info) {
     if (info.expired) return false;
+    if (!matchesVisibility(ev)) return false;
     if (state.eventType !== 'all' && ev.eventType !== state.eventType) return false;
     return matchesQuick(ev, info, null);
   }
@@ -143,6 +167,7 @@
     var isDone = !!state.done[ev.id];
     if (isDone) card.classList.add('is-done');
     if (info.expired) card.classList.add('is-expired');
+    if (info.isToday) card.classList.add('is-today');
     card.dataset.id = ev.id;
     card.dataset.category = ev.category || 'public';
     card.dataset.eventType = ev.eventType || 'survey';
@@ -195,7 +220,8 @@
       else delete state.done[ev.id];
       writeJSON(STORAGE_KEYS.done, state.done);
       card.classList.toggle('is-done', doneInput.checked);
-      updateResultLine();
+      if (state.hideDone && doneInput.checked) render();
+      else updateResultLine();
     });
     doneLabel.appendChild(doneInput);
     doneLabel.appendChild(document.createTextNode(' 참여 완료'));
@@ -296,7 +322,10 @@
     var active = searchMatched.filter(function (ev) { return !deadlineInfo(ev, now).expired; });
     var shown = active.filter(function (ev) { return matchesAll(ev, deadlineInfo(ev, now)); });
     var expiredHidden = searchMatched.length - active.length;
-    var doneCount = Object.keys(state.done).filter(function (k) { return state.done[k]; }).length;
+    var openEvents = state.events.filter(function (ev) { return !deadlineInfo(ev, now).expired; });
+    var doneCount = openEvents.filter(function (ev) { return !!state.done[ev.id]; }).length;
+    var countBadge = document.getElementById('event-count-badge');
+    if (countBadge) countBadge.textContent = '현재 열린 이벤트 ' + openEvents.length + '개';
 
     var line = document.getElementById('result-line');
     line.textContent = '';
@@ -312,6 +341,7 @@
     var typeCounts = { all: 0, survey: 0, prize: 0 };
     active.forEach(function (ev) {
       var info = deadlineInfo(ev, now);
+      if (!matchesVisibility(ev)) return;
       if (!matchesQuick(ev, info, null)) return;
       typeCounts.all++;
       if (typeCounts[ev.eventType] !== undefined) typeCounts[ev.eventType]++;
@@ -326,6 +356,7 @@
       var c = 0;
       active.forEach(function (ev) {
         var info = deadlineInfo(ev, now);
+        if (!matchesVisibility(ev)) return;
         if (state.eventType !== 'all' && ev.eventType !== state.eventType) return;
         if (!matchesQuick(ev, info, key)) return;
         if (!quickConditionMet(ev, info, key)) return;
@@ -348,8 +379,16 @@
       chip.classList.toggle('is-on', on);
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var hideDoneToggle = document.getElementById('hide-done-toggle');
+    if (hideDoneToggle) {
+      hideDoneToggle.classList.toggle('is-on', state.hideDone);
+      hideDoneToggle.setAttribute('aria-pressed', state.hideDone ? 'true' : 'false');
+    }
+    setCount('count-hide-done', doneCount);
+    var regionSelect = document.getElementById('region-filter');
+    if (regionSelect) regionSelect.classList.toggle('is-filtered', state.region !== 'all');
     var reset = document.getElementById('filter-reset');
-    if (reset) reset.hidden = !anyQuick;
+    if (reset) reset.hidden = !(anyQuick || state.region !== 'all' || state.hideDone);
   }
 
   /* ---------- render ---------- */
@@ -616,13 +655,76 @@
         render();
       });
     });
+    var regionSelect = document.getElementById('region-filter');
+    if (regionSelect) {
+      regionSelect.addEventListener('change', function () {
+        state.region = regionSelect.value || 'all';
+        render();
+      });
+    }
+    var hideDoneToggle = document.getElementById('hide-done-toggle');
+    if (hideDoneToggle) {
+      hideDoneToggle.addEventListener('click', function () {
+        state.hideDone = !state.hideDone;
+        writeString(STORAGE_KEYS.hideDone, state.hideDone ? '1' : '0');
+        render();
+      });
+    }
     var reset = document.getElementById('filter-reset');
     if (reset) {
       reset.addEventListener('click', function () {
         state.quick = { nologin: false, today: false, winners100: false };
+        state.region = 'all';
+        state.hideDone = false;
+        writeString(STORAGE_KEYS.hideDone, '0');
+        if (regionSelect) regionSelect.value = 'all';
         render();
       });
     }
+    var emptyReset = document.getElementById('empty-reset');
+    if (emptyReset) {
+      emptyReset.addEventListener('click', function () {
+        state.query = '';
+        state.eventType = 'all';
+        state.quick = { nologin: false, today: false, winners100: false };
+        state.region = 'all';
+        state.hideDone = false;
+        writeString(STORAGE_KEYS.hideDone, '0');
+        var search = document.getElementById('search');
+        if (search) search.value = '';
+        if (regionSelect) regionSelect.value = 'all';
+        render();
+      });
+    }
+  }
+
+  function initRegionOptions() {
+    var select = document.getElementById('region-filter');
+    if (!select) return;
+    var regions = [];
+    state.events.forEach(function (ev) {
+      if (ev.region && ev.region !== '전국' && regions.indexOf(ev.region) === -1) regions.push(ev.region);
+    });
+    regions.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+    select.textContent = '';
+    var allOption = document.createElement('option');
+    allOption.value = 'all';
+    allOption.textContent = '전체 지역';
+    select.appendChild(allOption);
+    var nationwideOption = document.createElement('option');
+    nationwideOption.value = 'nationwide';
+    nationwideOption.textContent = '전국만';
+    select.appendChild(nationwideOption);
+    regions.forEach(function (region) {
+      var option = document.createElement('option');
+      option.value = region;
+      option.textContent = '전국 + ' + region;
+      select.appendChild(option);
+    });
+    if (state.region !== 'all' && state.region !== 'nationwide' && regions.indexOf(state.region) === -1) {
+      state.region = 'all';
+    }
+    select.value = state.region;
   }
 
   /* ---------- boot ---------- */
@@ -646,6 +748,7 @@
     state.profile.phone = state.profile.phone || '';
     state.profile.region = state.profile.region || '';
     state.profile.comment = state.profile.comment || '';
+    state.hideDone = readString(STORAGE_KEYS.hideDone) === '1';
 
     initGuideBanner();
     initQuickCopy();
@@ -661,7 +764,7 @@
         state.updatedAt = data.updatedAt || '';
         state.baseDate = data.baseDate || '';
         document.getElementById('updated-badge').textContent = formatUpdatedLabel(state.updatedAt, state.baseDate);
-        document.getElementById('event-count-badge').textContent = '현재 열린 이벤트 ' + state.events.length + '개';
+        initRegionOptions();
         render();
       })
       .catch(function (err) {

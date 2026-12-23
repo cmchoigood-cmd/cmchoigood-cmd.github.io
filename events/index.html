@@ -9,6 +9,8 @@
   <meta property="og:title" content="오늘의 설문·이벤트 모아">
   <meta property="og:description" content="공공기관·지자체·기업·연구기관 알짜 경품 설문을 한눈에. 형태·조건 필터와 빠른 복사 도우미 제공.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cmchoigood-cmd.github.io/events/">
+  <link rel="canonical" href="https://cmchoigood-cmd.github.io/events/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -100,6 +102,12 @@
       backdrop-filter: blur(4px);
     }
     .meta-badge.ghost { background: rgba(255, 255, 255, .09); font-weight: 500; }
+    a.meta-badge { text-decoration: none; transition: background .15s ease, transform .15s ease; }
+    a.meta-badge:hover { background: rgba(255, 255, 255, .26); transform: translateY(-1px); }
+    a.meta-badge:focus-visible, .chip:focus-visible, .region-select:focus-visible, .empty-reset:focus-visible {
+      outline: 3px solid rgba(14, 165, 233, .45);
+      outline-offset: 2px;
+    }
 
     /* Top notice banner */
     .notice-banner {
@@ -417,12 +425,46 @@
     }
     .chip-reset:hover { color: var(--brand-dark); }
     .chip-reset[hidden] { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .region-select {
+      min-height: 34px;
+      min-width: min(210px, 100%);
+      max-width: 100%;
+      padding: 5px 32px 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #d5dceb;
+      appearance: none;
+      background-color: #fbfcfe;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235c6880' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      color: var(--ink);
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .region-select:focus { border-color: var(--brand); background-color: #fff; }
+    .region-select.is-filtered { background-color: var(--brand-soft); border-color: #7ea2f0; color: var(--brand-dark); }
     @media (min-width: 720px) {
       .controls { padding: 14px 16px; }
       .filter-label { width: 40px; font-size: .78rem; }
     }
 
-    .result-line { margin: 4px 4px 12px; font-size: .84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+    .empty-reset {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      margin-top: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #bcd0ff;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: .84rem;
+      font-weight: 800;
+    }
+    .empty-reset:hover { background: #dbe7ff; }
+    .result-line { margin: 12px 4px; font-size: .84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
     .result-line strong { color: var(--ink); }
     .done-summary { font-weight: 600; color: var(--ok-ink); }
 
@@ -446,6 +488,8 @@
       transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
     }
     .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .card.is-today { border-color: #fecdd3; box-shadow: 0 10px 26px rgba(190, 18, 60, .10); }
+    .card.is-today::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: var(--radius) 0 0 var(--radius); background: linear-gradient(180deg, #fb7185, #e11d48); }
     .card.is-done {
       flex-direction: row-reverse;
       align-items: center;
@@ -597,6 +641,7 @@
       <div class="meta-row">
         <span class="meta-badge" id="updated-badge">기준일 확인 중…</span>
         <span class="meta-badge ghost" id="event-count-badge">이벤트 불러오는 중…</span>
+        <a class="meta-badge" href="https://www.threads.com/@daily_event_moa" target="_blank" rel="noopener noreferrer">☁️ 쓰레드에서 매일 마감 알림 받기</a>
       </div>
     </header>
 
@@ -687,7 +732,7 @@
     <section class="controls" aria-label="이벤트 필터와 검색">
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="search" type="search" enterkeyhint="search" placeholder="기관명·제목·경품 검색 (예: 인천, 네이버페이, 양평)" aria-label="기관명, 제목, 경품 키워드 검색">
+        <input id="search" type="search" enterkeyhint="search" placeholder="기관명·경품·지역·참여 방법 검색" aria-label="기관명, 제목, 경품, 지역, 참여 방법 키워드 검색">
       </div>
       <div class="filter-row" role="group" aria-label="이벤트 형태 필터">
         <span class="filter-label" aria-hidden="true">형태</span>
@@ -697,12 +742,23 @@
           <button type="button" class="chip" data-eventtype="prize" aria-pressed="false">경품·퀴즈 <span class="chip-count" id="count-type-prize">-</span></button>
         </div>
       </div>
+      <div class="filter-row" role="group" aria-label="지역 필터">
+        <span class="filter-label" aria-hidden="true">지역</span>
+        <div class="chips">
+          <label class="sr-only" for="region-filter">지역 선택</label>
+          <select class="region-select" id="region-filter">
+            <option value="all">전체 지역</option>
+            <option value="nationwide">전국만</option>
+          </select>
+        </div>
+      </div>
       <div class="filter-row" role="group" aria-label="빠른 조건 필터">
         <span class="filter-label" aria-hidden="true">조건</span>
         <div class="chips" id="filter-quick">
           <button type="button" class="chip chip-toggle" data-quick="nologin" aria-pressed="false" title="로그인 없이 바로 응모할 수 있는 반자동 추천 이벤트만 보기">⚡ 반자동 추천 (로그인 불필요) <span class="chip-count" id="count-quick-nologin">-</span></button>
           <button type="button" class="chip chip-toggle" data-quick="today" aria-pressed="false">오늘 마감 <span class="chip-count" id="count-quick-today">-</span></button>
           <button type="button" class="chip chip-toggle" data-quick="winners100" aria-pressed="false">당첨 100명+ <span class="chip-count" id="count-quick-winners100">-</span></button>
+          <button type="button" class="chip chip-toggle" id="hide-done-toggle" aria-pressed="false" title="참여 완료로 체크한 이벤트를 목록에서 숨깁니다">참여 완료 숨기기 <span class="chip-count" id="count-hide-done">0</span></button>
           <button type="button" class="chip-reset" id="filter-reset" hidden>초기화</button>
         </div>
       </div>
@@ -714,6 +770,7 @@
       <span class="empty-emoji" aria-hidden="true">🔎</span>
       <strong>조건에 맞는 이벤트가 없어요</strong>
       <span>다른 키워드로 검색하거나 다른 필터를 눌러 보세요.</span>
+      <br><button type="button" class="empty-reset" id="empty-reset">검색·필터 모두 초기화</button>
     </div>
     <noscript>
       <div class="empty-state">
@@ -723,7 +780,7 @@
     </noscript>
 
     <footer class="site-footer">
-      <div class="footer-brand">오늘의 설문·이벤트 모아</div>
+      <div class="footer-brand">오늘의 설문·이벤트 모아 · <a href="https://www.threads.com/@daily_event_moa" target="_blank" rel="noopener noreferrer">쓰레드 @daily_event_moa</a></div>
       <p>공공기관·지자체가 공개한 설문·경품 이벤트 공고를 정리해 안내합니다. 이 페이지는 응모를 대신하지 않으며, 경품·기간·당첨 인원·참여 조건은 주최 기관 사정에 따라 달라질 수 있습니다. 응모 전 각 공식 페이지에서 최종 내용을 확인해 주세요.</p>
       <ul>
         <li>참여 완료 체크와 빠른 복사 도우미의 입력값은 이 브라우저(localStorage)에만 저장되며 어디로도 전송되지 않습니다.</li>
@@ -733,6 +790,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=20261219a" defer></script>
+  <script src="app.js?v=20261223a" defer></script>
 </body>
 </html>
